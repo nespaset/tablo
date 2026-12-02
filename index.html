@@ -2,578 +2,726 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Видоизменения корней</title>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;900&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Морфемика и словообразование</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Manrope:wght@300;400;600;800&display=swap" rel="stylesheet">
 <style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
   :root {
-    --green: #4caf50;
-    --green-glow: #69f0ae;
-    --orange: #ffb74d;
-    --panel: rgba(10, 26, 20, 0.72);
+    --bg-0: #05060f;
+    --bg-1: #0b0f22;
+    --card: rgba(18, 24, 48, .72);
+    --stroke: rgba(140, 170, 255, .14);
+    --accent: #ff5c8a;
+    --accent-2: #5ee7ff;
+    --accent-3: #a78bfa;
+    --text: #eef1ff;
+    --muted: #8f9ac2;
+    --font-display: 'Unbounded', system-ui, sans-serif;
+    --font-body: 'Manrope', system-ui, sans-serif;
   }
 
+  html, body { height: 100%; }
+
   body {
-    font-family: 'Open Sans', sans-serif;
-    min-height: 100vh;
+    font-family: var(--font-body);
+    background: var(--bg-0);
+    color: var(--text);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+  }
+
+  /* ===== ФОН: звёзды + туманности ===== */
+  #stars {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    display: block;
+  }
+
+  .nebula {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(90px);
+    opacity: .5;
+    z-index: 0;
+    pointer-events: none;
+    animation: drift 22s ease-in-out infinite alternate;
+  }
+  .nebula.a {
+    width: 55vmax; height: 55vmax;
+    background: radial-gradient(circle, rgba(255,92,138,.35), transparent 65%);
+    top: -18vmax; left: -12vmax;
+  }
+  .nebula.b {
+    width: 60vmax; height: 60vmax;
+    background: radial-gradient(circle, rgba(94,231,255,.28), transparent 65%);
+    bottom: -22vmax; right: -16vmax;
+    animation-delay: -8s;
+  }
+  .nebula.c {
+    width: 40vmax; height: 40vmax;
+    background: radial-gradient(circle, rgba(167,139,250,.3), transparent 65%);
+    top: 30%; left: 55%;
+    animation-delay: -15s;
+  }
+  @keyframes drift {
+    from { transform: translate3d(0,0,0) scale(1); }
+    to   { transform: translate3d(4vmax,-3vmax,0) scale(1.15); }
+  }
+
+  /* ===== Сцена ===== */
+  .stage {
+    flex: 1;
+    position: relative;
+    z-index: 1;
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 20px;
+    padding: clamp(10px, 2.5vw, 34px);
     overflow: hidden;
-    background: #05080f;
-    position: relative;
-  }
-
-  /* ── Звёздный фон (3 слоя) ── */
-  .stars, .stars2, .stars3 {
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    background-repeat: repeat;
-  }
-
-  /* мелкие звёзды */
-  .stars {
-    background-image:
-      radial-gradient(1px 1px at 20px 30px, #ffffff, transparent),
-      radial-gradient(1px 1px at 40px 70px, #cfe8ff, transparent),
-      radial-gradient(1px 1px at 90px 40px, #ffffff, transparent),
-      radial-gradient(1px 1px at 130px 80px, #b9d6ff, transparent),
-      radial-gradient(1px 1px at 160px 120px, #ffffff, transparent),
-      radial-gradient(1.5px 1.5px at 110px 150px, #ffffff, transparent),
-      radial-gradient(1px 1px at 60px 180px, #cfe8ff, transparent),
-      radial-gradient(1px 1px at 180px 60px, #ffffff, transparent);
-    background-size: 200px 200px;
-    animation: twinkle 4s ease-in-out infinite alternate;
-  }
-
-  /* средние звёзды */
-  .stars2 {
-    background-image:
-      radial-gradient(2px 2px at 50px 50px, rgba(255,255,255,.9), transparent),
-      radial-gradient(2px 2px at 150px 130px, rgba(180,230,255,.8), transparent),
-      radial-gradient(2px 2px at 250px 90px, rgba(255,255,255,.85), transparent),
-      radial-gradient(2.5px 2.5px at 320px 200px, rgba(190,255,220,.8), transparent);
-    background-size: 400px 400px;
-    animation: twinkle 6s ease-in-out infinite alternate-reverse;
-  }
-
-  /* туманность */
-  body::before {
-    content: '';
-    position: fixed;
-    inset: -20%;
-    background:
-      radial-gradient(circle at 20% 20%, rgba(46,125,50,.35), transparent 45%),
-      radial-gradient(circle at 80% 70%, rgba(255,140,0,.18), transparent 45%),
-      radial-gradient(circle at 60% 30%, rgba(0,180,120,.15), transparent 40%);
-    filter: blur(40px);
-    animation: drift 18s ease-in-out infinite alternate;
-    pointer-events: none;
-  }
-
-  @keyframes twinkle {
-    from { opacity: .55; }
-    to   { opacity: 1; }
-  }
-
-  @keyframes drift {
-    from { transform: translate(-2%, -2%) scale(1); }
-    to   { transform: translate(2%, 2%) scale(1.05); }
-  }
-
-  /* падающие звёзды */
-  .shooting {
-    position: fixed;
-    width: 2px;
-    height: 2px;
-    background: #fff;
-    border-radius: 50%;
-    box-shadow: 0 0 8px 2px rgba(255,255,255,.8);
-    pointer-events: none;
-    animation: shoot 6s linear infinite;
-  }
-  .shooting::after {
-    content: '';
-    position: absolute;
-    top: 0; left: 0;
-    width: 90px; height: 1px;
-    background: linear-gradient(90deg, rgba(255,255,255,.9), transparent);
-    transform: translateX(-90px);
-  }
-  .shooting:nth-child(1) { top: 15%; left: 70%; animation-delay: 0s; }
-  .shooting:nth-child(2) { top: 35%; left: 85%; animation-delay: 2.5s; }
-  .shooting:nth-child(3) { top: 60%; left: 55%; animation-delay: 4.5s; }
-
-  @keyframes shoot {
-    0%   { transform: translate(0,0); opacity: 0; }
-    5%   { opacity: 1; }
-    25%  { transform: translate(-280px, 140px); opacity: 0; }
-    100% { transform: translate(-280px, 140px); opacity: 0; }
-  }
-
-  /* ── Слайдер ── */
-  .slider {
-    width: min(1100px, 100%);
-    height: min(680px, 92vh);
-    position: relative;
-    z-index: 2;
   }
 
   .slide {
     position: absolute;
-    inset: 0;
-    background: var(--panel);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    border: 1px solid rgba(120, 255, 190, .18);
-    border-radius: 26px;
+    inset: clamp(10px, 2.5vw, 34px);
+    background: var(--card);
+    backdrop-filter: blur(22px) saturate(140%);
+    -webkit-backdrop-filter: blur(22px) saturate(140%);
+    border: 1px solid var(--stroke);
+    border-radius: clamp(16px, 2.4vw, 28px);
     box-shadow:
-      0 30px 90px rgba(0,0,0,.65),
-      inset 0 1px 0 rgba(255,255,255,.06),
-      0 0 60px rgba(46,125,50,.18);
-    padding: 60px 70px;
-    display: none;
+      0 30px 80px rgba(0,0,0,.6),
+      inset 0 1px 0 rgba(255,255,255,.06);
+    padding: clamp(22px, 5vw, 68px) clamp(18px, 5vw, 76px);
+    display: flex;
     flex-direction: column;
     justify-content: center;
     opacity: 0;
-    transform: scale(.96);
-    transition: opacity .5s ease, transform .5s ease;
+    transform: translateX(8%) scale(.96) rotateY(4deg);
+    transition: opacity .45s ease, transform .55s cubic-bezier(.2,.8,.2,1);
+    pointer-events: none;
     overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    scrollbar-color: var(--accent) transparent;
   }
+  .slide::-webkit-scrollbar { width: 6px; }
+  .slide::-webkit-scrollbar-thumb { background: linear-gradient(var(--accent), var(--accent-3)); border-radius: 3px; }
 
   .slide.active {
-    display: flex;
     opacity: 1;
-    transform: scale(1);
+    transform: none;
+    pointer-events: auto;
+    z-index: 2;
+  }
+  .slide.leaving {
+    opacity: 0;
+    transform: translateX(-8%) scale(.96) rotateY(-4deg);
   }
 
-  .slide h1, .slide h2 {
-    font-family: 'Montserrat', sans-serif;
-    font-weight: 900;
-    color: #eafff2;
-    line-height: 1.15;
-    text-shadow: 0 0 24px rgba(105,240,174,.35);
+  /* ===== Типографика ===== */
+  h1 {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(1.5rem, 5.6vw, 3.4rem);
+    line-height: 1.12;
+    letter-spacing: -.02em;
+    background: linear-gradient(100deg, #fff 0%, var(--accent-2) 40%, var(--accent) 75%, var(--accent-3) 100%);
+    background-size: 200% 200%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: shimmer 8s ease infinite;
+    text-wrap: balance;
+  }
+  @keyframes shimmer {
+    0%,100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
   }
 
-  .slide h1 {
-    font-size: clamp(28px, 4.4vw, 56px);
-    margin-bottom: 18px;
-  }
-
-  .slide h2 {
-    font-size: clamp(24px, 3.4vw, 40px);
-    margin-bottom: 26px;
-    position: relative;
-    padding-left: 26px;
-  }
-
-  .slide h2::before {
-    content: '';
-    position: absolute;
-    left: 0; top: 8px; bottom: 8px;
-    width: 8px;
-    border-radius: 4px;
-    background: linear-gradient(180deg, var(--green-glow), var(--orange));
-    box-shadow: 0 0 16px rgba(105,240,174,.7);
-  }
-
-  .slide p {
-    font-size: clamp(16px, 1.7vw, 21px);
-    color: #cfe8dd;
-    line-height: 1.65;
-    margin-bottom: 18px;
-  }
-
-  .slide ul { list-style: none; }
-
-  .slide li {
-    font-size: clamp(15px, 1.6vw, 20px);
-    color: #cfe8dd;
-    line-height: 1.55;
-    margin-bottom: 14px;
-    padding-left: 40px;
-    position: relative;
-  }
-
-  .slide li::before {
-    content: '✦';
-    position: absolute;
-    left: 8px;
-    top: -1px;
-    color: var(--green-glow);
-    text-shadow: 0 0 10px rgba(105,240,174,.9);
-  }
-
-  .slide li strong { color: #eafff2; }
-  .accent { color: var(--orange); font-weight: 700; text-shadow: 0 0 14px rgba(255,183,77,.6); }
-
-  .subtitle {
-    font-size: clamp(16px, 2vw, 24px);
-    color: var(--orange);
+  h2 {
+    font-family: var(--font-display);
     font-weight: 600;
-    font-style: italic;
-    letter-spacing: .5px;
+    font-size: clamp(1.2rem, 4vw, 2.1rem);
+    letter-spacing: -.01em;
+    margin-bottom: clamp(14px, 3vw, 30px);
+    padding-bottom: clamp(8px, 1.4vw, 14px);
+    position: relative;
+    text-wrap: balance;
+  }
+  h2::after {
+    content: "";
+    position: absolute;
+    left: 0; bottom: 0;
+    height: 2px; width: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--accent-3), transparent);
+    border-radius: 2px;
+  }
+  h2::before {
+    content: "";
+    position: absolute;
+    left: 0; bottom: -3px;
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 14px var(--accent), 0 0 28px var(--accent);
+    animation: pulse 2.4s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%,100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.5); opacity: .6; }
   }
 
-  /* Титульный слайд */
+  ul { list-style: none; }
+
+  li {
+    font-size: clamp(0.92rem, 2.6vw, 1.22rem);
+    line-height: 1.55;
+    margin: clamp(10px, 2vw, 18px) 0;
+    padding-left: clamp(26px, 4vw, 38px);
+    position: relative;
+    opacity: 0;
+    transform: translateX(-14px);
+    transition: opacity .5s ease, transform .5s ease;
+  }
+  .slide.active li { opacity: 1; transform: none; }
+  .slide.active li:nth-child(1) { transition-delay: .10s; }
+  .slide.active li:nth-child(2) { transition-delay: .18s; }
+  .slide.active li:nth-child(3) { transition-delay: .26s; }
+  .slide.active li:nth-child(4) { transition-delay: .34s; }
+  .slide.active li:nth-child(5) { transition-delay: .42s; }
+  .slide.active li:nth-child(6) { transition-delay: .50s; }
+
+  li::before {
+    content: "";
+    position: absolute;
+    left: 0; top: .58em;
+    width: clamp(9px, 1.5vw, 12px);
+    height: clamp(9px, 1.5vw, 12px);
+    border-radius: 50%;
+    background: conic-gradient(from 180deg, var(--accent), var(--accent-3), var(--accent-2), var(--accent));
+    box-shadow: 0 0 12px rgba(255,92,138,.7);
+  }
+
+  b { color: #fff; font-weight: 800; }
+  .arrow { color: var(--accent); font-weight: 800; }
+
+  /* ===== Титул ===== */
   .title-slide {
     text-align: center;
     align-items: center;
   }
-
-  .title-slide .emoji {
-    font-size: clamp(60px, 9vw, 110px);
-    margin-bottom: 20px;
-    display: block;
-    animation: float 3s ease-in-out infinite;
-    filter: drop-shadow(0 0 30px rgba(105,240,174,.8));
+  .title-slide h1 { font-size: clamp(1.6rem, 6.4vw, 3.8rem); }
+  .subtitle {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(.9rem, 2.8vw, 1.3rem);
+    color: var(--accent-2);
+    margin-top: clamp(12px, 2.4vw, 24px);
+    letter-spacing: .18em;
+    text-transform: uppercase;
+  }
+  .subtitle-line {
+    width: 80px; height: 2px;
+    margin: clamp(16px, 3vw, 30px) auto 0;
+    background: linear-gradient(90deg, transparent, var(--accent-2), transparent);
+    animation: pulseLine 2.5s ease-in-out infinite;
+  }
+  @keyframes pulseLine {
+    0%,100% { opacity: .3; width: 60px; }
+    50% { opacity: 1; width: 140px; }
   }
 
-  @keyframes float {
-    0%,100% { transform: translateY(0); }
-    50%     { transform: translateY(-14px); }
-  }
-
-  /* Карточки */
+  /* ===== Две колонки ===== */
   .two-col {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 26px;
-    align-items: start;
+    gap: clamp(12px, 2.4vw, 26px);
   }
-
-  .card {
-    background: rgba(255,255,255,.05);
-    border: 1px solid rgba(120,255,190,.18);
+  .col-box {
+    background: linear-gradient(160deg, rgba(255,255,255,.06), rgba(255,255,255,.015));
+    border: 1px solid var(--stroke);
     border-radius: 16px;
-    padding: 22px 26px;
-    box-shadow: 0 8px 30px rgba(0,0,0,.3), inset 0 1px 0 rgba(255,255,255,.06);
-    border-left: 5px solid var(--green-glow);
-    transition: transform .25s, box-shadow .25s;
+    padding: clamp(14px, 3vw, 28px);
+    position: relative;
+    overflow: hidden;
+    transition: transform .3s, border-color .3s;
+    opacity: 0;
+    transform: translateY(16px);
   }
-
-  .card:hover {
+  .slide.active .col-box {
+    opacity: 1;
+    transform: none;
+    transition: opacity .5s ease .15s, transform .5s ease .15s, border-color .3s;
+  }
+  .slide.active .col-box:nth-child(2) { transition-delay: .25s, .25s, 0s; }
+  .col-box:hover {
     transform: translateY(-4px);
-    box-shadow: 0 14px 40px rgba(0,0,0,.45), 0 0 30px rgba(105,240,174,.25);
+    border-color: rgba(94,231,255,.4);
   }
-
-  .card.orange { border-left-color: var(--orange); }
-  .card.orange:hover { box-shadow: 0 14px 40px rgba(0,0,0,.45), 0 0 30px rgba(255,183,77,.3); }
-
-  .card h3 {
-    font-family: 'Montserrat', sans-serif;
-    font-size: clamp(17px, 1.8vw, 22px);
-    color: #eafff2;
-    margin-bottom: 12px;
-  }
-
-  .card li { font-size: clamp(14px, 1.5vw, 18px); margin-bottom: 10px; }
-
-  .examples {
-    background: rgba(105,240,174,.08);
-    border: 1px solid rgba(105,240,174,.2);
-    border-radius: 12px;
-    padding: 14px 20px;
-    font-size: clamp(14px, 1.5vw, 18px);
-    color: #cfe8dd;
-    margin-top: 14px;
-  }
-
-  .examples strong { color: var(--orange); }
-
-  /* Навигация */
-  .nav {
+  .col-box::before {
+    content: "";
     position: absolute;
-    bottom: 18px;
-    left: 0; right: 0;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    opacity: .7;
+  }
+  .col-box h3 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    color: var(--accent-2);
+    font-size: clamp(.95rem, 2.9vw, 1.25rem);
+    margin-bottom: clamp(8px, 1.5vw, 14px);
+  }
+  .col-box p {
+    font-size: clamp(.88rem, 2.5vw, 1.08rem);
+    line-height: 1.6;
+  }
+  .col-box .note {
+    margin-top: 10px;
+    color: var(--muted);
+    font-size: clamp(.78rem, 2.2vw, .95rem);
+    font-style: italic;
+  }
+
+  /* ===== Выделение ===== */
+  .highlight {
+    background: linear-gradient(100deg, rgba(255,92,138,.16), rgba(167,139,250,.12));
+    border: 1px solid rgba(255,92,138,.3);
+    border-left: 4px solid var(--accent);
+    padding: clamp(12px, 2.6vw, 22px) clamp(14px, 3vw, 28px);
+    border-radius: 12px;
+    margin: clamp(12px, 2.5vw, 24px) 0;
+    font-size: clamp(.92rem, 2.6vw, 1.2rem);
+    line-height: 1.55;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 8px 30px rgba(255,92,138,.12);
+  }
+  .highlight::after {
+    content: "";
+    position: absolute;
+    top: -50%; left: -60%;
+    width: 40%; height: 200%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,.15), transparent);
+    transform: skewX(-20deg);
+    animation: shine 5s ease-in-out infinite;
+  }
+  @keyframes shine {
+    0%, 70% { left: -60%; }
+    100% { left: 130%; }
+  }
+
+  /* ===== Прогресс-бар ===== */
+  .progress {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: rgba(255,255,255,.05);
+    z-index: 20;
+  }
+  .progress-bar {
+    height: 100%;
+    width: 12.5%;
+    background: linear-gradient(90deg, var(--accent), var(--accent-3), var(--accent-2));
+    border-radius: 0 3px 3px 0;
+    transition: width .45s cubic-bezier(.2,.8,.2,1);
+    box-shadow: 0 0 14px var(--accent);
+  }
+
+  /* ===== Нижняя панель ===== */
+  .nav {
+    flex-shrink: 0;
+    z-index: 10;
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 18px;
-    z-index: 10;
+    gap: clamp(10px, 2.6vw, 24px);
+    padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+    background: rgba(5,6,15,.7);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-top: 1px solid var(--stroke);
   }
 
   .nav button {
-    background: rgba(10,26,20,.85);
-    color: var(--green-glow);
-    border: 1px solid rgba(105,240,174,.4);
-    width: 48px; height: 48px;
-    border-radius: 50%;
-    font-size: 22px;
+    background: linear-gradient(160deg, rgba(255,255,255,.1), rgba(255,255,255,.03));
+    color: var(--text);
+    border: 1px solid var(--stroke);
+    border-radius: 14px;
+    padding: 10px 20px;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(.8rem, 2.3vw, .95rem);
     cursor: pointer;
     transition: .25s;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    backdrop-filter: blur(6px);
+    position: relative;
+    overflow: hidden;
   }
-
-  .nav button:hover:not(:disabled) {
-    background: rgba(105,240,174,.18);
-    box-shadow: 0 0 22px rgba(105,240,174,.55);
-    transform: scale(1.1);
+  .nav button::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, var(--accent), var(--accent-3));
+    opacity: 0;
+    transition: opacity .25s;
+    z-index: -1;
   }
-
-  .nav button:disabled { opacity: .3; cursor: default; }
+  .nav button:hover { border-color: transparent; transform: translateY(-2px); }
+  .nav button:hover::after { opacity: 1; }
+  .nav button:active { transform: scale(.94); }
 
   .counter {
-    color: #eafff2;
-    font-family: 'Montserrat', sans-serif;
-    font-weight: 700;
-    font-size: 16px;
-    background: rgba(10,26,20,.75);
-    border: 1px solid rgba(105,240,174,.25);
-    padding: 8px 18px;
-    border-radius: 20px;
-    min-width: 86px;
+    font-family: var(--font-display);
+    color: var(--muted);
+    font-size: clamp(.78rem, 2.2vw, .95rem);
+    min-width: 54px;
     text-align: center;
-    backdrop-filter: blur(6px);
+    font-variant-numeric: tabular-nums;
   }
 
-  /* Прогресс-бар */
-  .progress {
-    position: absolute;
-    top: 0; left: 0;
-    height: 5px;
-    background: linear-gradient(90deg, var(--green-glow), var(--orange));
-    border-radius: 26px 0 0 0;
-    box-shadow: 0 0 18px rgba(105,240,174,.8);
-    transition: width .45s ease;
-    z-index: 10;
+  .dots {
+    display: flex;
+    gap: 7px;
+    align-items: center;
+  }
+  .dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: rgba(255,255,255,.16);
+    transition: .3s;
+    cursor: pointer;
+    border: none;
+    padding: 0;
+  }
+  .dot:hover { background: rgba(94,231,255,.5); }
+  .dot.active {
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    width: 26px;
+    border-radius: 4px;
+    box-shadow: 0 0 12px var(--accent);
   }
 
-  @media (max-width: 700px) {
-    .slide { padding: 34px 24px; }
+  /* ===== Мобилки ===== */
+  @media (max-width: 660px) {
     .two-col { grid-template-columns: 1fr; }
-    .nav { bottom: 10px; }
+    .dots { display: none; }
+    .slide { justify-content: flex-start; padding-top: clamp(28px, 9vw, 52px); }
+  }
+
+  @media (max-height: 480px) {
+    .slide { justify-content: flex-start; }
+    h2 { margin-bottom: 10px; }
+    li { margin: 6px 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
+  }
+
+  @media print {
+    body { overflow: visible; display: block; background: #fff; color: #000; }
+    #stars, .nebula, .progress, .nav { display: none !important; }
+    .stage { display: block; }
+    .slide { position: static; opacity: 1 !important; transform: none !important; page-break-after: always; margin: 0 0 20px; box-shadow: none; }
   }
 </style>
 </head>
 <body>
 
-<!-- Звёздный фон -->
-<div class="stars"></div>
-<div class="stars2"></div>
-<div class="shooting"></div>
-<div class="shooting"></div>
-<div class="shooting"></div>
+<div class="progress"><div class="progress-bar" id="progressBar"></div></div>
+<canvas id="stars"></canvas>
+<div class="nebula a"></div>
+<div class="nebula b"></div>
+<div class="nebula c"></div>
 
-<div class="slider" id="slider">
-  <div class="progress" id="progress"></div>
+<div class="stage" id="stage">
 
-  <!-- 1 -->
   <section class="slide title-slide active">
-    <span class="emoji">🌱</span>
-    <h1>Видоизменения корней</h1>
-    <p class="subtitle">Приспособления растений к условиям среды</p>
+    <h1>Морфемика и&nbsp;словообразование</h1>
+    <div class="subtitle">как разделы лингвистики · повторение</div>
+    <div class="subtitle-line"></div>
   </section>
 
-  <!-- 2 -->
   <section class="slide">
-    <h2>Зачем корням меняться?</h2>
-    <p>Корень выполняет в жизни растения три главные функции:</p>
+    <h2>Два раздела — два вопроса</h2>
+    <div class="two-col">
+      <div class="col-box">
+        <h3>Морфемика</h3>
+        <p>Из каких частей состоит слово?</p>
+        <p class="note">корень, приставка, суффикс, окончание</p>
+      </div>
+      <div class="col-box">
+        <h3>Словообразование</h3>
+        <p>От чего и с помощью чего образовано слово?</p>
+        <p class="note">новые слова появляются по моделям</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <h2>Морфемы</h2>
     <ul>
-      <li>🪨 <strong>Закрепление</strong> растения в почве</li>
-      <li>💧 <strong>Всасывание</strong> воды и минеральных веществ</li>
-      <li>📦 <strong>Запасание</strong> питательных веществ</li>
-    </ul>
-    <p style="margin-top:10px">Когда условия среды меняются, корень <span class="accent">видоизменяется</span>, чтобы лучше справляться со своей задачей.</p>
-  </section>
-
-  <!-- 3 -->
-  <section class="slide">
-    <h2>Классификация видоизменений</h2>
-    <div class="two-col">
-      <div class="card">
-        <h3>1. Главный и придаточные корни</h3>
-        <ul>
-          <li>Корнеплоды</li>
-          <li>Корневые шишки (клубни)</li>
-        </ul>
-      </div>
-      <div class="card orange">
-        <h3>2. Боковые и придаточные корни</h3>
-        <ul>
-          <li>Дыхательные</li>
-          <li>Воздушные</li>
-          <li>Ходульные и опорные</li>
-          <li>Корни-прицепки</li>
-          <li>Втягивающие</li>
-          <li>Корни-паразиты</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- 4 -->
-  <section class="slide">
-    <h2>Корнеплод 🥕</h2>
-    <p>Утолщение <strong>главного корня</strong> вместе с нижней частью стебля.</p>
-    <div class="examples">
-      <strong>Функция:</strong> запас питательных веществ<br>
-      <strong>Примеры:</strong> морковь, свёкла, репа, редис, турнепс
-    </div>
-    <p style="margin-top:16px">Формируется у двулетних растений в первый год жизни.</p>
-  </section>
-
-  <!-- 5 -->
-  <section class="slide">
-    <h2>Корневые шишки (клубни) 🍠</h2>
-    <p>Утолщения <strong>боковых и придаточных</strong> корней.</p>
-    <div class="examples">
-      <strong>Функция:</strong> запас веществ + вегетативное размножение<br>
-      <strong>Примеры:</strong> георгин, батат, чистяк, ятрышник
-    </div>
-  </section>
-
-  <!-- 6 -->
-  <section class="slide">
-    <h2>Дыхательные корни (пневматофоры) 🌊</h2>
-    <p>Растут вертикально вверх — из почвы или из воды.</p>
-    <div class="examples">
-      <strong>Функция:</strong> снабжение кислородом в заболоченных местах<br>
-      <strong>Примеры:</strong> болотный кипарис, мангровые растения
-    </div>
-  </section>
-
-  <!-- 7 -->
-  <section class="slide">
-    <h2>Воздушные корни 🌿</h2>
-    <p>Свисают в воздух и покрыты влагопоглощающей тканью — <strong>веламеном</strong>.</p>
-    <div class="examples">
-      <strong>Функция:</strong> поглощение влаги из воздуха<br>
-      <strong>Примеры:</strong> орхидеи, монстера, эпифиты
-    </div>
-  </section>
-
-  <!-- 8 -->
-  <section class="slide">
-    <h2>Ходульные и опорные корни 🦵</h2>
-    <div class="two-col">
-      <div class="card">
-        <h3>Ходульные</h3>
-        <p style="font-size:16px;margin:0">Отходят от стебля и удерживают растение над водой или почвой.</p>
-        <div class="examples"><strong>Примеры:</strong> панданус, кукуруза</div>
-      </div>
-      <div class="card orange">
-        <h3>Опорные (столбовидные)</h3>
-        <p style="font-size:16px;margin:0">Образуются на ветвях и дорастают до земли, поддерживая крону.</p>
-        <div class="examples"><strong>Примеры:</strong> баньян, фикус-душитель</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 9 -->
-  <section class="slide">
-    <h2>Корни-прицепки и корни-подпорки 🧗</h2>
-    <div class="two-col">
-      <div class="card">
-        <h3>Прицепки</h3>
-        <p style="font-size:16px;margin:0">Цепляются за опору, помогая растению подниматься вверх.</p>
-        <div class="examples"><strong>Примеры:</strong> плющ, лианы</div>
-      </div>
-      <div class="card orange">
-        <h3>Подпорки</h3>
-        <p style="font-size:16px;margin:0">Поддерживают тяжёлые стебли, не давая им упасть.</p>
-        <div class="examples"><strong>Примеры:</strong> кукуруза, пальмы</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 10 -->
-  <section class="slide">
-    <h2>Втягивающие (сократительные) корни 🕳️</h2>
-    <p>Способны сокращаться и втягивать луковицу или клубень глубже в почву.</p>
-    <div class="examples">
-      <strong>Функция:</strong> защита от вымерзания и высыхания<br>
-      <strong>Примеры:</strong> тюльпан, лук, лилия
-    </div>
-  </section>
-
-  <!-- 11 -->
-  <section class="slide">
-    <h2>Корни-паразиты и полупаразиты 🧪</h2>
-    <div class="two-col">
-      <div class="card">
-        <h3>Паразиты</h3>
-        <p style="font-size:16px;margin:0">Присасываются к телу хозяина и питаются за его счёт.</p>
-        <div class="examples"><strong>Примеры:</strong> повилика, заразиха</div>
-      </div>
-      <div class="card orange">
-        <h3>Полупаразиты</h3>
-        <p style="font-size:16px;margin:0">Фотосинтезируют сами, но воду и минералы берут из хозяина.</p>
-        <div class="examples"><strong>Примеры:</strong> омела, марьянник</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 12 -->
-  <section class="slide">
-    <h2>Выводы ✅</h2>
-    <ul>
-      <li>Видоизменения корней — это <strong>адаптация</strong> растений к условиям среды</li>
-      <li>Выделяют: запасающие, дыхательные, воздушные, опорные, втягивающие и паразитические корни</li>
-      <li>Знание видоизменений важно в <strong>сельском хозяйстве, ботанике и экологии</strong></li>
+      <li><b>Корень</b> — общая часть родственных слов</li>
+      <li><b>Приставка</b> — стоит перед корнем</li>
+      <li><b>Суффикс</b> — стоит после корня</li>
+      <li><b>Окончание</b> — изменяемая часть, образует формы слова</li>
     </ul>
   </section>
 
-  <!-- Навигация -->
-  <div class="nav">
-    <button id="prev" aria-label="Назад">&#10094;</button>
-    <span class="counter" id="counter">1 / 12</span>
-    <button id="next" aria-label="Вперёд">&#10095;</button>
-  </div>
+  <section class="slide">
+    <h2>Важно!</h2>
+    <div class="highlight">
+      Окончание <b>новых слов не образует</b> — только формы того же слова.
+    </div>
+    <ul>
+      <li>лес → лесной <span class="arrow">→</span> новое слово (суффикс)</li>
+      <li>лес → леса <span class="arrow">→</span> форма слова (окончание)</li>
+    </ul>
+  </section>
+
+  <section class="slide">
+    <h2>Способы словообразования</h2>
+    <ul>
+      <li><b>Приставочный:</b> читать → прочитать</li>
+      <li><b>Суффиксальный:</b> лес → лесной</li>
+      <li><b>Приставочно-суффиксальный:</b> окно → подоконник</li>
+      <li><b>Бессуффиксный:</b> синий → синь</li>
+      <li><b>Сложение:</b> пар + о + ход → пароход</li>
+    </ul>
+  </section>
+
+  <section class="slide">
+    <h2>Различай!</h2>
+    <div class="two-col">
+      <div class="col-box">
+        <h3>Морфемный разбор</h3>
+        <p>Из каких морфем состоит слово</p>
+        <p class="note">под-окон-ник ☐</p>
+      </div>
+      <div class="col-box">
+        <h3>Словообразовательный разбор</h3>
+        <p>От чего и как образовано</p>
+        <p class="note">окно → подоконник (прист.-суфф.)</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <h2>Практика</h2>
+    <ul>
+      <li>Разбери по составу: <b>подоконник, лесной, прочитать</b></li>
+      <li>Определи способ образования: <b>синь, пароход, подоконник</b></li>
+    </ul>
+  </section>
+
+  <section class="slide">
+    <h2>Итог</h2>
+    <ul>
+      <li><b>Морфемика</b> — состав слова</li>
+      <li><b>Словообразование</b> — способ появления нового слова</li>
+      <li><b>Окончание</b> — только форма, не новое слово</li>
+    </ul>
+  </section>
+
+</div>
+
+<div class="nav">
+  <button onclick="prev()" aria-label="Назад">◀</button>
+  <div class="dots" id="dots"></div>
+  <span class="counter" id="counter">1 / 8</span>
+  <button onclick="next()" aria-label="Вперёд">▶</button>
 </div>
 
 <script>
-  const slides = document.querySelectorAll('.slide');
-  const counter = document.getElementById('counter');
-  const progress = document.getElementById('progress');
-  const prevBtn = document.getElementById('prev');
-  const nextBtn = document.getElementById('next');
-  let current = 0;
+/* ================= ЗВЁЗДНОЕ НЕБО ================= */
+(() => {
+  const canvas = document.getElementById('stars');
+  const ctx = canvas.getContext('2d');
+  let W, H, stars = [], shooting = [], dpr;
 
-  function show(index) {
-    slides[current].classList.remove('active');
-    current = index;
-    slides[current].classList.add('active');
-    counter.textContent = (current + 1) + ' / ' + slides.length;
-    progress.style.width = ((current + 1) / slides.length * 100) + '%';
-    prevBtn.disabled = current === 0;
-    nextBtn.disabled = current === slides.length - 1;
+  function resize() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = canvas.width = innerWidth * dpr;
+    H = canvas.height = innerHeight * dpr;
+    canvas.style.width = innerWidth + 'px';
+    canvas.style.height = innerHeight + 'px';
+    buildStars();
   }
 
-  nextBtn.addEventListener('click', () => { if (current < slides.length - 1) show(current + 1); });
-  prevBtn.addEventListener('click', () => { if (current > 0) show(current - 1); });
+  function buildStars() {
+    const count = Math.floor((innerWidth * innerHeight) / 5500);
+    stars = Array.from({ length: count }, () => ({
+      x: Math.random() * W,
+      y: Math.random() * H,
+      r: (Math.random() * 1.4 + 0.3) * dpr,
+      a: Math.random() * 0.7 + 0.15,
+      tw: Math.random() * Math.PI * 2,
+      ts: Math.random() * 0.02 + 0.005,
+      hue: Math.random() < 0.7 ? 210 : (Math.random() < 0.5 ? 330 : 270)
+    }));
+  }
 
-  document.addEventListener('keydown', (e) => {
-    if (['ArrowRight',' ','PageDown'].includes(e.key)) {
-      e.preventDefault();
-      if (current < slides.length - 1) show(current + 1);
+  function spawnShooting() {
+    if (shooting.length > 2) return;
+    shooting.push({
+      x: Math.random() * W * 0.7,
+      y: Math.random() * H * 0.4,
+      len: (Math.random() * 120 + 80) * dpr,
+      speed: (Math.random() * 8 + 9) * dpr,
+      a: 1,
+      angle: Math.PI / 4 + (Math.random() * 0.2 - 0.1)
+    });
+  }
+  setInterval(spawnShooting, 4200);
+
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+
+    // звёзды
+    for (const s of stars) {
+      s.tw += s.ts;
+      const alpha = s.a * (0.55 + 0.45 * Math.sin(s.tw));
+      ctx.beginPath();
+      ctx.fillStyle = `hsla(${s.hue}, 100%, 88%, ${alpha})`;
+      ctx.shadowBlur = s.r * 4;
+      ctx.shadowColor = `hsla(${s.hue}, 100%, 80%, ${alpha})`;
+      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+      ctx.fill();
     }
-    if (['ArrowLeft','PageUp'].includes(e.key)) {
-      e.preventDefault();
-      if (current > 0) show(current - 1);
+    ctx.shadowBlur = 0;
+
+    // падающие звёзды
+    for (let i = shooting.length - 1; i >= 0; i--) {
+      const m = shooting[i];
+      const dx = Math.cos(m.angle) * m.len;
+      const dy = Math.sin(m.angle) * m.len;
+      const grad = ctx.createLinearGradient(m.x, m.y, m.x - dx, m.y - dy);
+      grad.addColorStop(0, `rgba(255,255,255,${m.a})`);
+      grad.addColorStop(0.4, `rgba(94,231,255,${m.a * 0.6})`);
+      grad.addColorStop(1, 'rgba(94,231,255,0)');
+      ctx.strokeStyle = grad;
+      ctx.lineWidth = 1.6 * dpr;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(m.x, m.y);
+      ctx.lineTo(m.x - dx, m.y - dy);
+      ctx.stroke();
+
+      m.x += Math.cos(m.angle) * m.speed;
+      m.y += Math.sin(m.angle) * m.speed;
+      m.a -= 0.012;
+      if (m.a <= 0 || m.x > W + 200 || m.y > H + 200) shooting.splice(i, 1);
     }
-    if (e.key === 'Home') show(0);
-    if (e.key === 'End') show(slides.length - 1);
+
+    requestAnimationFrame(draw);
+  }
+
+  addEventListener('resize', resize);
+  resize();
+  draw();
+})();
+
+/* ================= ПРЕЗЕНТАЦИЯ ================= */
+(() => {
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const counter = document.getElementById('counter');
+  const dotsBox = document.getElementById('dots');
+  const progressBar = document.getElementById('progressBar');
+  let current = 0;
+  let animating = false;
+
+  slides.forEach((_, i) => {
+    const d = document.createElement('button');
+    d.className = 'dot' + (i === 0 ? ' active' : '');
+    d.setAttribute('aria-label', 'Слайд ' + (i + 1));
+    d.addEventListener('click', () => go(i));
+    dotsBox.appendChild(d);
+  });
+  const dots = Array.from(dotsBox.children);
+
+  function updateUI() {
+    counter.textContent = (current + 1) + ' / ' + slides.length;
+    progressBar.style.width = ((current + 1) / slides.length * 100) + '%';
+    dots.forEach((d, i) => d.classList.toggle('active', i === current));
+  }
+
+  function go(n) {
+    if (animating) return;
+    n = (n + slides.length) % slides.length;
+    if (n === current) return;
+    animating = true;
+
+    const old = slides[current];
+    old.classList.add('leaving');
+    old.classList.remove('active');
+
+    current = n;
+    const fresh = slides[current];
+    fresh.scrollTop = 0;
+    fresh.classList.remove('leaving');
+    // форс-рефлоу, чтобы анимация появления сработала заново
+    void fresh.offsetWidth;
+    fresh.classList.add('active');
+
+    updateUI();
+
+    setTimeout(() => {
+      old.classList.remove('leaving');
+      animating = false;
+    }, 480);
+  }
+
+  function next() { go(current + 1); }
+  function prev() { go(current - 1); }
+
+  document.addEventListener('keydown', e => {
+    if (['ArrowRight', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); next(); }
+    if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); prev(); }
+    if (e.key === 'Home') go(0);
+    if (e.key === 'End') go(slides.length - 1);
   });
 
-  let startX = 0;
-  document.getElementById('slider').addEventListener('touchstart', e => startX = e.touches[0].clientX);
-  document.getElementById('slider').addEventListener('touchend', e => {
+  // свайпы
+  const stage = document.getElementById('stage');
+  let startX = 0, startY = 0, swiping = false;
+
+  stage.addEventListener('touchstart', e => {
+    if (e.touches.length !== 1) return;
+    startX = e.touches[0].clientX;
+    startY = e.touches[0].clientY;
+    swiping = true;
+  }, { passive: true });
+
+  stage.addEventListener('touchend', e => {
+    if (!swiping) return;
+    swiping = false;
     const dx = e.changedTouches[0].clientX - startX;
-    if (Math.abs(dx) > 50) {
-      if (dx < 0 && current < slides.length - 1) show(current + 1);
-      if (dx > 0 && current > 0) show(current - 1);
+    const dy = e.changedTouches[0].clientY - startY;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+      dx < 0 ? next() : prev();
     }
-  });
+  }, { passive: true });
 
-  show(0);
+  // колесо мыши
+  let wheelLock = false;
+  stage.addEventListener('wheel', e => {
+    if (Math.abs(e.deltaY) < 25) return;
+    if (wheelLock) return;
+    wheelLock = true;
+    e.deltaY > 0 ? next() : prev();
+    setTimeout(() => wheelLock = false, 650);
+  }, { passive: true });
+
+  updateUI();
+})();
 </script>
 
 </body>
