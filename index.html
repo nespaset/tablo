@@ -1,727 +1,648 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Морфемика и словообразование</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Manrope:wght@300;400;600;800&display=swap" rel="stylesheet">
-<style>
-  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Междисциплинарная презентация</title>
+    <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Manrope:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0b0f19;
+            --accent-bio: #10b981;
+            --accent-rus: #3b82f6;
+            --accent-hist: #f59e0b;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --card-bg: rgba(255, 255, 255, 0.04);
+            --card-border: rgba(255, 255, 255, 0.08);
+        }
 
-  :root {
-    --bg-0: #05060f;
-    --bg-1: #0b0f22;
-    --card: rgba(18, 24, 48, .72);
-    --stroke: rgba(140, 170, 255, .14);
-    --accent: #ff5c8a;
-    --accent-2: #5ee7ff;
-    --accent-3: #a78bfa;
-    --text: #eef1ff;
-    --muted: #8f9ac2;
-    --font-display: 'Unbounded', system-ui, sans-serif;
-    --font-body: 'Manrope', system-ui, sans-serif;
-  }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-  html, body { height: 100%; }
+        body {
+            font-family: 'Manrope', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
 
-  body {
-    font-family: var(--font-body);
-    background: var(--bg-0);
-    color: var(--text);
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    position: relative;
-  }
+        /* --- STARS BACKGROUND --- */
+        #stars-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
 
-  /* ===== ФОН: звёзды + туманности ===== */
-  #stars {
-    position: fixed;
-    inset: 0;
-    z-index: 0;
-    display: block;
-  }
+        .star {
+            position: absolute;
+            background-color: #ffffff;
+            border-radius: 50%;
+            animation: twinkle infinite ease-in-out;
+        }
 
-  .nebula {
-    position: fixed;
-    border-radius: 50%;
-    filter: blur(90px);
-    opacity: .5;
-    z-index: 0;
-    pointer-events: none;
-    animation: drift 22s ease-in-out infinite alternate;
-  }
-  .nebula.a {
-    width: 55vmax; height: 55vmax;
-    background: radial-gradient(circle, rgba(255,92,138,.35), transparent 65%);
-    top: -18vmax; left: -12vmax;
-  }
-  .nebula.b {
-    width: 60vmax; height: 60vmax;
-    background: radial-gradient(circle, rgba(94,231,255,.28), transparent 65%);
-    bottom: -22vmax; right: -16vmax;
-    animation-delay: -8s;
-  }
-  .nebula.c {
-    width: 40vmax; height: 40vmax;
-    background: radial-gradient(circle, rgba(167,139,250,.3), transparent 65%);
-    top: 30%; left: 55%;
-    animation-delay: -15s;
-  }
-  @keyframes drift {
-    from { transform: translate3d(0,0,0) scale(1); }
-    to   { transform: translate3d(4vmax,-3vmax,0) scale(1.15); }
-  }
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.2; transform: scale(0.8); }
+            50% { opacity: 1; transform: scale(1.2); box-shadow: 0 0 10px rgba(255,255,255,0.8); }
+        }
 
-  /* ===== Сцена ===== */
-  .stage {
-    flex: 1;
-    position: relative;
-    z-index: 1;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: clamp(10px, 2.5vw, 34px);
-    overflow: hidden;
-  }
+        /* --- LAYOUT & NAVIGATION --- */
+        .presentation-wrapper {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px 20px 100px;
+        }
 
-  .slide {
-    position: absolute;
-    inset: clamp(10px, 2.5vw, 34px);
-    background: var(--card);
-    backdrop-filter: blur(22px) saturate(140%);
-    -webkit-backdrop-filter: blur(22px) saturate(140%);
-    border: 1px solid var(--stroke);
-    border-radius: clamp(16px, 2.4vw, 28px);
-    box-shadow:
-      0 30px 80px rgba(0,0,0,.6),
-      inset 0 1px 0 rgba(255,255,255,.06);
-    padding: clamp(22px, 5vw, 68px) clamp(18px, 5vw, 76px);
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    opacity: 0;
-    transform: translateX(8%) scale(.96) rotateY(4deg);
-    transition: opacity .45s ease, transform .55s cubic-bezier(.2,.8,.2,1);
-    pointer-events: none;
-    overflow-y: auto;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: thin;
-    scrollbar-color: var(--accent) transparent;
-  }
-  .slide::-webkit-scrollbar { width: 6px; }
-  .slide::-webkit-scrollbar-thumb { background: linear-gradient(var(--accent), var(--accent-3)); border-radius: 3px; }
+        .nav-bar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            padding: 20px;
+            background: rgba(11, 15, 25, 0.8);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--card-border);
+            margin-bottom: 60px;
+            border-radius: 0 0 20px 20px;
+        }
 
-  .slide.active {
-    opacity: 1;
-    transform: none;
-    pointer-events: auto;
-    z-index: 2;
-  }
-  .slide.leaving {
-    opacity: 0;
-    transform: translateX(-8%) scale(.96) rotateY(-4deg);
-  }
+        .nav-btn {
+            font-family: 'Unbounded', sans-serif;
+            font-weight: 600;
+            font-size: 14px;
+            padding: 10px 24px;
+            border: 1px solid var(--card-border);
+            background: transparent;
+            color: var(--text-muted);
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
 
-  /* ===== Типографика ===== */
-  h1 {
-    font-family: var(--font-display);
-    font-weight: 800;
-    font-size: clamp(1.5rem, 5.6vw, 3.4rem);
-    line-height: 1.12;
-    letter-spacing: -.02em;
-    background: linear-gradient(100deg, #fff 0%, var(--accent-2) 40%, var(--accent) 75%, var(--accent-3) 100%);
-    background-size: 200% 200%;
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    animation: shimmer 8s ease infinite;
-    text-wrap: balance;
-  }
-  @keyframes shimmer {
-    0%,100% { background-position: 0% 50%; }
-    50% { background-position: 100% 50%; }
-  }
+        .nav-btn:hover, .nav-btn.active {
+            color: #fff;
+            transform: translateY(-2px);
+        }
 
-  h2 {
-    font-family: var(--font-display);
-    font-weight: 600;
-    font-size: clamp(1.2rem, 4vw, 2.1rem);
-    letter-spacing: -.01em;
-    margin-bottom: clamp(14px, 3vw, 30px);
-    padding-bottom: clamp(8px, 1.4vw, 14px);
-    position: relative;
-    text-wrap: balance;
-  }
-  h2::after {
-    content: "";
-    position: absolute;
-    left: 0; bottom: 0;
-    height: 2px; width: 100%;
-    background: linear-gradient(90deg, var(--accent), var(--accent-3), transparent);
-    border-radius: 2px;
-  }
-  h2::before {
-    content: "";
-    position: absolute;
-    left: 0; bottom: -3px;
-    width: 10px; height: 10px;
-    border-radius: 50%;
-    background: var(--accent);
-    box-shadow: 0 0 14px var(--accent), 0 0 28px var(--accent);
-    animation: pulse 2.4s ease-in-out infinite;
-  }
-  @keyframes pulse {
-    0%,100% { transform: scale(1); opacity: 1; }
-    50% { transform: scale(1.5); opacity: .6; }
-  }
+        .nav-btn.bio:hover, .nav-btn.bio.active { background: var(--accent-bio); border-color: var(--accent-bio); box-shadow: 0 5px 20px rgba(16, 185, 129, 0.3); }
+        .nav-btn.rus:hover, .nav-btn.rus.active { background: var(--accent-rus); border-color: var(--accent-rus); box-shadow: 0 5px 20px rgba(59, 130, 246, 0.3); }
+        .nav-btn.hist:hover, .nav-btn.hist.active { background: var(--accent-hist); border-color: var(--accent-hist); box-shadow: 0 5px 20px rgba(245, 158, 11, 0.3); }
 
-  ul { list-style: none; }
+        /* --- SLIDES --- */
+        .slide-section {
+            display: none;
+            animation: fadeIn 0.6s ease-out forwards;
+        }
 
-  li {
-    font-size: clamp(0.92rem, 2.6vw, 1.22rem);
-    line-height: 1.55;
-    margin: clamp(10px, 2vw, 18px) 0;
-    padding-left: clamp(26px, 4vw, 38px);
-    position: relative;
-    opacity: 0;
-    transform: translateX(-14px);
-    transition: opacity .5s ease, transform .5s ease;
-  }
-  .slide.active li { opacity: 1; transform: none; }
-  .slide.active li:nth-child(1) { transition-delay: .10s; }
-  .slide.active li:nth-child(2) { transition-delay: .18s; }
-  .slide.active li:nth-child(3) { transition-delay: .26s; }
-  .slide.active li:nth-child(4) { transition-delay: .34s; }
-  .slide.active li:nth-child(5) { transition-delay: .42s; }
-  .slide.active li:nth-child(6) { transition-delay: .50s; }
+        .slide-section.active {
+            display: block;
+        }
 
-  li::before {
-    content: "";
-    position: absolute;
-    left: 0; top: .58em;
-    width: clamp(9px, 1.5vw, 12px);
-    height: clamp(9px, 1.5vw, 12px);
-    border-radius: 50%;
-    background: conic-gradient(from 180deg, var(--accent), var(--accent-3), var(--accent-2), var(--accent));
-    box-shadow: 0 0 12px rgba(255,92,138,.7);
-  }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
 
-  b { color: #fff; font-weight: 800; }
-  .arrow { color: var(--accent); font-weight: 800; }
+        .slide {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 24px;
+            padding: 50px;
+            margin-bottom: 40px;
+            backdrop-filter: blur(10px);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
 
-  /* ===== Титул ===== */
-  .title-slide {
-    text-align: center;
-    align-items: center;
-  }
-  .title-slide h1 { font-size: clamp(1.6rem, 6.4vw, 3.8rem); }
-  .subtitle {
-    font-family: var(--font-display);
-    font-weight: 400;
-    font-size: clamp(.9rem, 2.8vw, 1.3rem);
-    color: var(--accent-2);
-    margin-top: clamp(12px, 2.4vw, 24px);
-    letter-spacing: .18em;
-    text-transform: uppercase;
-  }
-  .subtitle-line {
-    width: 80px; height: 2px;
-    margin: clamp(16px, 3vw, 30px) auto 0;
-    background: linear-gradient(90deg, transparent, var(--accent-2), transparent);
-    animation: pulseLine 2.5s ease-in-out infinite;
-  }
-  @keyframes pulseLine {
-    0%,100% { opacity: .3; width: 60px; }
-    50% { opacity: 1; width: 140px; }
-  }
+        .slide:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
 
-  /* ===== Две колонки ===== */
-  .two-col {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: clamp(12px, 2.4vw, 26px);
-  }
-  .col-box {
-    background: linear-gradient(160deg, rgba(255,255,255,.06), rgba(255,255,255,.015));
-    border: 1px solid var(--stroke);
-    border-radius: 16px;
-    padding: clamp(14px, 3vw, 28px);
-    position: relative;
-    overflow: hidden;
-    transition: transform .3s, border-color .3s;
-    opacity: 0;
-    transform: translateY(16px);
-  }
-  .slide.active .col-box {
-    opacity: 1;
-    transform: none;
-    transition: opacity .5s ease .15s, transform .5s ease .15s, border-color .3s;
-  }
-  .slide.active .col-box:nth-child(2) { transition-delay: .25s, .25s, 0s; }
-  .col-box:hover {
-    transform: translateY(-4px);
-    border-color: rgba(94,231,255,.4);
-  }
-  .col-box::before {
-    content: "";
-    position: absolute;
-    top: 0; left: 0; right: 0;
-    height: 2px;
-    background: linear-gradient(90deg, var(--accent), var(--accent-2));
-    opacity: .7;
-  }
-  .col-box h3 {
-    font-family: var(--font-display);
-    font-weight: 600;
-    color: var(--accent-2);
-    font-size: clamp(.95rem, 2.9vw, 1.25rem);
-    margin-bottom: clamp(8px, 1.5vw, 14px);
-  }
-  .col-box p {
-    font-size: clamp(.88rem, 2.5vw, 1.08rem);
-    line-height: 1.6;
-  }
-  .col-box .note {
-    margin-top: 10px;
-    color: var(--muted);
-    font-size: clamp(.78rem, 2.2vw, .95rem);
-    font-style: italic;
-  }
+        .slide-number {
+            font-family: 'Unbounded', sans-serif;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+            opacity: 0.6;
+        }
 
-  /* ===== Выделение ===== */
-  .highlight {
-    background: linear-gradient(100deg, rgba(255,92,138,.16), rgba(167,139,250,.12));
-    border: 1px solid rgba(255,92,138,.3);
-    border-left: 4px solid var(--accent);
-    padding: clamp(12px, 2.6vw, 22px) clamp(14px, 3vw, 28px);
-    border-radius: 12px;
-    margin: clamp(12px, 2.5vw, 24px) 0;
-    font-size: clamp(.92rem, 2.6vw, 1.2rem);
-    line-height: 1.55;
-    position: relative;
-    overflow: hidden;
-    box-shadow: 0 8px 30px rgba(255,92,138,.12);
-  }
-  .highlight::after {
-    content: "";
-    position: absolute;
-    top: -50%; left: -60%;
-    width: 40%; height: 200%;
-    background: linear-gradient(90deg, transparent, rgba(255,255,255,.15), transparent);
-    transform: skewX(-20deg);
-    animation: shine 5s ease-in-out infinite;
-  }
-  @keyframes shine {
-    0%, 70% { left: -60%; }
-    100% { left: 130%; }
-  }
+        h1 {
+            font-family: 'Unbounded', sans-serif;
+            font-weight: 800;
+            font-size: 42px;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
 
-  /* ===== Прогресс-бар ===== */
-  .progress {
-    position: fixed;
-    top: 0; left: 0; right: 0;
-    height: 3px;
-    background: rgba(255,255,255,.05);
-    z-index: 20;
-  }
-  .progress-bar {
-    height: 100%;
-    width: 12.5%;
-    background: linear-gradient(90deg, var(--accent), var(--accent-3), var(--accent-2));
-    border-radius: 0 3px 3px 0;
-    transition: width .45s cubic-bezier(.2,.8,.2,1);
-    box-shadow: 0 0 14px var(--accent);
-  }
+        h2 {
+            font-family: 'Unbounded', sans-serif;
+            font-weight: 600;
+            font-size: 28px;
+            margin-bottom: 25px;
+        }
 
-  /* ===== Нижняя панель ===== */
-  .nav {
-    flex-shrink: 0;
-    z-index: 10;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: clamp(10px, 2.6vw, 24px);
-    padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
-    background: rgba(5,6,15,.7);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    border-top: 1px solid var(--stroke);
-  }
+        h3 {
+            font-family: 'Unbounded', sans-serif;
+            font-weight: 600;
+            font-size: 20px;
+            margin-bottom: 15px;
+        }
 
-  .nav button {
-    background: linear-gradient(160deg, rgba(255,255,255,.1), rgba(255,255,255,.03));
-    color: var(--text);
-    border: 1px solid var(--stroke);
-    border-radius: 14px;
-    padding: 10px 20px;
-    font-family: var(--font-display);
-    font-weight: 600;
-    font-size: clamp(.8rem, 2.3vw, .95rem);
-    cursor: pointer;
-    transition: .25s;
-    position: relative;
-    overflow: hidden;
-  }
-  .nav button::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(90deg, var(--accent), var(--accent-3));
-    opacity: 0;
-    transition: opacity .25s;
-    z-index: -1;
-  }
-  .nav button:hover { border-color: transparent; transform: translateY(-2px); }
-  .nav button:hover::after { opacity: 1; }
-  .nav button:active { transform: scale(.94); }
+        p {
+            font-weight: 300;
+            font-size: 17px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
 
-  .counter {
-    font-family: var(--font-display);
-    color: var(--muted);
-    font-size: clamp(.78rem, 2.2vw, .95rem);
-    min-width: 54px;
-    text-align: center;
-    font-variant-numeric: tabular-nums;
-  }
+        strong {
+            font-weight: 600;
+            color: var(--text-main);
+        }
 
-  .dots {
-    display: flex;
-    gap: 7px;
-    align-items: center;
-  }
-  .dot {
-    width: 8px; height: 8px;
-    border-radius: 50%;
-    background: rgba(255,255,255,.16);
-    transition: .3s;
-    cursor: pointer;
-    border: none;
-    padding: 0;
-  }
-  .dot:hover { background: rgba(94,231,255,.5); }
-  .dot.active {
-    background: linear-gradient(135deg, var(--accent), var(--accent-2));
-    width: 26px;
-    border-radius: 4px;
-    box-shadow: 0 0 12px var(--accent);
-  }
+        .highlight-text {
+            font-weight: 400;
+            font-size: 19px;
+            color: var(--text-main);
+        }
 
-  /* ===== Мобилки ===== */
-  @media (max-width: 660px) {
-    .two-col { grid-template-columns: 1fr; }
-    .dots { display: none; }
-    .slide { justify-content: flex-start; padding-top: clamp(28px, 9vw, 52px); }
-  }
+        /* Subject Colors */
+        .bio-theme h1, .bio-theme h2, .bio-theme h3 { color: var(--accent-bio); }
+        .rus-theme h1, .rus-theme h2, .rus-theme h3 { color: var(--accent-rus); }
+        .hist-theme h1, .hist-theme h2, .hist-theme h3 { color: var(--accent-hist); }
 
-  @media (max-height: 480px) {
-    .slide { justify-content: flex-start; }
-    h2 { margin-bottom: 10px; }
-    li { margin: 6px 0; }
-  }
+        .bio-theme .slide { border-top: 3px solid var(--accent-bio); }
+        .rus-theme .slide { border-top: 3px solid var(--accent-rus); }
+        .hist-theme .slide { border-top: 3px solid var(--accent-hist); }
 
-  @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
-  }
+        /* --- SPECIFIC ELEMENTS --- */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin-top: 20px;
+        }
 
-  @media print {
-    body { overflow: visible; display: block; background: #fff; color: #000; }
-    #stars, .nebula, .progress, .nav { display: none !important; }
-    .stage { display: block; }
-    .slide { position: static; opacity: 1 !important; transform: none !important; page-break-after: always; margin: 0 0 20px; box-shadow: none; }
-  }
-</style>
+        .info-card {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 25px;
+        }
+
+        .info-card h3 {
+            font-size: 16px;
+            margin-bottom: 10px;
+        }
+
+        .info-card p {
+            font-size: 15px;
+            margin-bottom: 0;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        ul li {
+            position: relative;
+            padding-left: 25px;
+            margin-bottom: 12px;
+            font-weight: 300;
+            color: var(--text-muted);
+            font-size: 17px;
+        }
+
+        ul li::before {
+            content: '✦';
+            position: absolute;
+            left: 0;
+            top: 2px;
+            font-size: 12px;
+        }
+
+        .bio-theme ul li::before { color: var(--accent-bio); }
+        .rus-theme ul li::before { color: var(--accent-rus); }
+        .hist-theme ul li::before { color: var(--accent-hist); }
+
+        /* Russian Language Task Styles */
+        .task-row {
+            background: rgba(59, 130, 246, 0.05);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+
+        .words-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .word-chip {
+            font-family: 'Manrope', sans-serif;
+            font-weight: 600;
+            font-size: 16px;
+            padding: 8px 18px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid var(--card-border);
+            border-radius: 30px;
+            color: var(--text-main);
+            transition: all 0.3s;
+        }
+
+        .word-chip.extra {
+            background: rgba(239, 68, 68, 0.15);
+            border-color: #ef4444;
+            color: #fca5a5;
+            text-decoration: line-through;
+            text-decoration-color: #ef4444;
+        }
+
+        .explanation-box {
+            background: rgba(0,0,0,0.2);
+            border-left: 3px solid var(--accent-rus);
+            padding: 15px 20px;
+            border-radius: 0 10px 10px 0;
+        }
+
+        .explanation-box p {
+            margin-bottom: 0;
+            font-size: 15px;
+            color: #cbd5e1;
+        }
+
+        /* Q&A History Styles */
+        .qa-block {
+            margin-bottom: 30px;
+        }
+
+        .question {
+            font-family: 'Unbounded', sans-serif;
+            font-weight: 600;
+            font-size: 18px;
+            color: var(--accent-hist);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .question::before {
+            content: '?';
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 30px;
+            height: 30px;
+            background: var(--accent-hist);
+            color: var(--bg-dark);
+            border-radius: 50%;
+            font-size: 16px;
+            font-weight: 800;
+        }
+
+        .answer {
+            padding-left: 40px;
+            font-size: 16px;
+            color: var(--text-muted);
+            font-weight: 300;
+        }
+
+        .cover-slide {
+            text-align: center;
+            padding: 80px 50px;
+            background: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.01) 100%);
+        }
+
+        .cover-slide h1 {
+            font-size: 48px;
+            background: linear-gradient(to right, var(--accent-bio), var(--accent-rus), var(--accent-hist));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 15px;
+        }
+
+        @media (max-width: 768px) {
+            .slide { padding: 30px 20px; }
+            h1 { font-size: 28px; }
+            h2 { font-size: 22px; }
+            .grid-2 { grid-template-columns: 1fr; }
+            .nav-bar { flex-direction: column; align-items: center; gap: 10px; }
+            .cover-slide h1 { font-size: 32px; }
+        }
+    </style>
 </head>
 <body>
 
-<div class="progress"><div class="progress-bar" id="progressBar"></div></div>
-<canvas id="stars"></canvas>
-<div class="nebula a"></div>
-<div class="nebula b"></div>
-<div class="nebula c"></div>
+<div id="stars-container"></div>
 
-<div class="stage" id="stage">
+<nav class="nav-bar">
+    <button class="nav-btn bio active" onclick="showSection('bio')">Биология</button>
+    <button class="nav-btn rus" onclick="showSection('rus')">Русский язык</button>
+    <button class="nav-btn hist" onclick="showSection('hist')">История</button>
+</nav>
 
-  <section class="slide title-slide active">
-    <h1>Морфемика и&nbsp;словообразование</h1>
-    <div class="subtitle">как разделы лингвистики · повторение</div>
-    <div class="subtitle-line"></div>
-  </section>
+<div class="presentation-wrapper">
 
-  <section class="slide">
-    <h2>Два раздела — два вопроса</h2>
-    <div class="two-col">
-      <div class="col-box">
-        <h3>Морфемика</h3>
-        <p>Из каких частей состоит слово?</p>
-        <p class="note">корень, приставка, суффикс, окончание</p>
-      </div>
-      <div class="col-box">
-        <h3>Словообразование</h3>
-        <p>От чего и с помощью чего образовано слово?</p>
-        <p class="note">новые слова появляются по моделям</p>
-      </div>
+    <!-- ================= BIOLOGY SECTION ================= -->
+    <div id="section-bio" class="slide-section bio-theme active">
+        
+        <div class="slide cover-slide">
+            <div class="slide-number">Раздел 01 / Биология</div>
+            <h1>Побег. Развитие побега из почки.</h1>
+            <p class="highlight-text">Строение, функции и механизмы роста вегетативных органов растения</p>
+        </div>
+
+        <div class="slide">
+            <div class="slide-number">Слайд 01</div>
+            <h2>Что такое побег?</h2>
+            <p><strong>Побег</strong> — это сложный вегетативный орган высших растений, состоящий из стебля с расположенными на нём листьями и почками. Побег обеспечивает фотосинтез, транспорт веществ и рост растения в высоту.</p>
+            
+            <div class="grid-2">
+                <div class="info-card">
+                    <h3>Стебель</h3>
+                    <p>Осевой орган побега. Выполняет опорную функцию, проводит воду и минеральные вещества от корней к листьям, а органические — обратно.</p>
+                </div>
+                <div class="info-card">
+                    <h3>Листья</h3>
+                    <p>Боковые органы побега. Главные функции: фотосинтез, газообмен и испарение воды (транспирация).</p>
+                </div>
+                <div class="info-card">
+                    <h3>Узел</h3>
+                    <p>Участок стебля, на котором развиваются один или несколько листьев.</p>
+                </div>
+                <div class="info-card">
+                    <h3>Междоузлие</h3>
+                    <p>Участок стебля между двумя соседними узлами. Определяет длину и густоту расположения листьев.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide">
+            <div class="slide-number">Слайд 02</div>
+            <h2>Виды почек</h2>
+            <p>Почка — это зачаточный побег. В зависимости от расположения и функций они делятся на несколько типов:</p>
+            <ul>
+                <li><strong>Верхушечные (апикальные)</strong> — находятся на конце побега, обеспечивают его рост в длину.</li>
+                <li><strong>Пазушные (боковые)</strong> — расположены в пазухах листьев, дают начало боковым ветвям.</li>
+                <li><strong>Придаточные</strong> — развиваются вне пазух листьев (на корнях, стеблях, листьях).</li>
+                <li><strong>Вегетативные</strong> — содержат зачатки стебля и листьев.</li>
+                <li><strong>Генеративные (цветочные)</strong> — содержат зачатки цветков или соцветий.</li>
+            </ul>
+        </div>
+
+        <div class="slide">
+            <div class="slide-number">Слайд 03</div>
+            <h2>Строение почки</h2>
+            <p>Если разрезать вегетативную почку вдоль, можно увидеть её внутреннее устройство:</p>
+            <div class="grid-2">
+                <div class="info-card">
+                    <h3>Почечные чешуи</h3>
+                    <p>Плотные видоизменённые наружные листья, защищающие нежные внутренние части почки от высыхания, холода и повреждений.</p>
+                </div>
+                <div class="info-card">
+                    <h3>Зачаточный стебель</h3>
+                    <p>Короткая ось будущей ветви, на которой плотно прижаты друг к другу зачаточные листья.</p>
+                </div>
+                <div class="info-card">
+                    <h3>Зачаточные листья</h3>
+                    <p>Маленькие, свернутые листочки, которые развернутся при распускании почки.</p>
+                </div>
+                <div class="info-card">
+                    <h3>Конус нарастания</h3>
+                    <p>Образовательная ткань (меристема) на верхушке зачаточного стебля. За счёт деления её клеток побег растёт.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide">
+            <div class="slide-number">Слайд 04</div>
+            <h2>Развитие побега из почки</h2>
+            <p class="highlight-text">Процесс превращения покоящейся почки в полноценный побег происходит весной и включает несколько этапов:</p>
+            <ul>
+                <li><strong>Набухание:</strong> С наступлением тепла клетки начинают активно поглощать воду, почка увеличивается в размерах.</li>
+                <li><strong>Раскрытие:</strong> Почечные чешуи раздвигаются и опадают (на ветке остаются почечные кольца — следы от них).</li>
+                <li><strong>Рост междоузлий:</strong> Клетки конуса нарастания интенсивно делятся. Зачаточный стебель удлиняется, раздвигая зачаточные листья.</li>
+                <li><strong>Разворачивание листьев:</strong> Молодые листья увеличиваются в площади, зеленеют и начинают осуществлять фотосинтез.</li>
+                <li><strong>Формирование новых почек:</strong> В пазухах новых листьев закладываются новые пазушные почки, завершая цикл развития побега.</li>
+            </ul>
+        </div>
+
     </div>
-  </section>
 
-  <section class="slide">
-    <h2>Морфемы</h2>
-    <ul>
-      <li><b>Корень</b> — общая часть родственных слов</li>
-      <li><b>Приставка</b> — стоит перед корнем</li>
-      <li><b>Суффикс</b> — стоит после корня</li>
-      <li><b>Окончание</b> — изменяемая часть, образует формы слова</li>
-    </ul>
-  </section>
 
-  <section class="slide">
-    <h2>Важно!</h2>
-    <div class="highlight">
-      Окончание <b>новых слов не образует</b> — только формы того же слова.
+    <!-- ================= RUSSIAN LANGUAGE SECTION ================= -->
+    <div id="section-rus" class="slide-section rus-theme">
+        
+        <div class="slide cover-slide">
+            <div class="slide-number">Раздел 02 / Русский язык</div>
+            <h1>Способы образования слов</h1>
+            <p class="highlight-text">Поиск лишнего слова в ряду по морфемному способу словообразования</p>
+        </div>
+
+        <div class="slide">
+            <div class="slide-number">Задание 01</div>
+            <h2>Ряд 1: Прилагательные</h2>
+            <div class="task-row">
+                <div class="words-list">
+                    <span class="word-chip">подводный</span>
+                    <span class="word-chip">пришкольный</span>
+                    <span class="word-chip extra">лесной</span>
+                    <span class="word-chip">загородный</span>
+                </div>
+                <div class="explanation-box">
+                    <p><strong>Лишнее слово: лесной.</strong><br><br>
+                    <strong>Обоснование:</strong> Слова «подводный» (под + вод + ный), «пришкольный» (при + школ + ьн + ый) и «загородный» (за + город + ный) образованы <strong>приставочно-суффиксальным способом</strong> (одновременно добавлены приставка и суффикс).<br><br>
+                    Слово «лесной» (лес + ной) образовано <strong>суффиксальным способом</strong> от существительного «лес» только с помощью суффикса <em>-н-</em>. Приставки здесь нет.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide">
+            <div class="slide-number">Задание 02</div>
+            <h2>Ряд 2: Существительные</h2>
+            <div class="task-row">
+                <div class="words-list">
+                    <span class="word-chip">бег</span>
+                    <span class="word-chip">выход</span>
+                    <span class="word-chip extra">синь</span>
+                    <span class="word-chip">домик</span>
+                </div>
+                <div class="explanation-box">
+                    <p><strong>Лишнее слово: синь.</strong><br><br>
+                    <strong>Обоснование:</strong> Слово «синь» образовано путём <strong>перехода из одной части речи в другую</strong> (субстантивация) — от прилагательного «синий» без использования каких-либо аффиксов (нулевая деривация).<br><br>
+                    Остальные слова образованы классическими морфемными способами: «бег» — <strong>бессуффиксный способ</strong> (от глагола «бежать», усечение основы), «выход» — <strong>приставочный способ</strong> (приставка вы- + ход), «домик» — <strong>суффиксальный способ</strong> (суффикс -ик-).</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide">
+            <div class="slide-number">Задание 03</div>
+            <h2>Ряд 3: Сложные слова</h2>
+            <div class="task-row">
+                <div class="words-list">
+                    <span class="word-chip">пароход</span>
+                    <span class="word-chip extra">диван-кровать</span>
+                    <span class="word-chip">землетрясение</span>
+                    <span class="word-chip">пылесос</span>
+                </div>
+                <div class="explanation-box">
+                    <p><strong>Лишнее слово: диван-кровать.</strong><br><br>
+                    <strong>Обоснование:</strong> Слова «пароход» (пар + о + ход), «землетрясение» (земл + е + трясение) и «пылесос» (пыл + е + сос) образованы <strong>сложением основ</strong> с использованием соединительных гласных <em>-о-</em> или <em>-е-</em>.<br><br>
+                    Слово «диван-кровать» образовано <strong>сложением самостоятельных слов без соединительной гласной</strong> (через дефис). Это принципиально иной подвид способа сложения в русском языке.</p>
+                </div>
+            </div>
+        </div>
+
     </div>
-    <ul>
-      <li>лес → лесной <span class="arrow">→</span> новое слово (суффикс)</li>
-      <li>лес → леса <span class="arrow">→</span> форма слова (окончание)</li>
-    </ul>
-  </section>
 
-  <section class="slide">
-    <h2>Способы словообразования</h2>
-    <ul>
-      <li><b>Приставочный:</b> читать → прочитать</li>
-      <li><b>Суффиксальный:</b> лес → лесной</li>
-      <li><b>Приставочно-суффиксальный:</b> окно → подоконник</li>
-      <li><b>Бессуффиксный:</b> синий → синь</li>
-      <li><b>Сложение:</b> пар + о + ход → пароход</li>
-    </ul>
-  </section>
 
-  <section class="slide">
-    <h2>Различай!</h2>
-    <div class="two-col">
-      <div class="col-box">
-        <h3>Морфемный разбор</h3>
-        <p>Из каких морфем состоит слово</p>
-        <p class="note">под-окон-ник ☐</p>
-      </div>
-      <div class="col-box">
-        <h3>Словообразовательный разбор</h3>
-        <p>От чего и как образовано</p>
-        <p class="note">окно → подоконник (прист.-суфф.)</p>
-      </div>
+    <!-- ================= HISTORY SECTION ================= -->
+    <div id="section-hist" class="slide-section hist-theme">
+        
+        <div class="slide cover-slide">
+            <div class="slide-number">Раздел 03 / История</div>
+            <h1>Восточные славяне и их соседи</h1>
+            <p class="highlight-text">Быт, хозяйство, социальное устройство и верования древних славянских племён</p>
+        </div>
+
+        <div class="slide">
+            <div class="slide-number">Слайд 01</div>
+            <h2>Расселение и соседи</h2>
+            <p>В VI–IX веках восточные славяне расселились на обширной территории Восточно-Европейской равнины. Они делились на множество племенных союзов: поляне, древляне, кривичи, вятичи, словене и другие.</p>
+            
+            <div class="grid-2">
+                <div class="info-card">
+                    <h3>Соседи на Западе и Юге</h3>
+                    <p>Западные славяне, Византийская империя, Болгарское царство. Через Византию славяне перенимали элементы культуры и христианскую веру.</p>
+                </div>
+                <div class="info-card">
+                    <h3>Соседи на Востоке и Юго-Востоке</h3>
+                    <p>Хазарский каганат, Волжская Булгария, кочевые народы степей (печенеги). Хазары собирали дань с некоторых славянских племён.</p>
+                </div>
+                <div class="info-card">
+                    <h3>Соседи на Севере</h3>
+                    <p>Финно-угорские племена (чудь, меря, весь) и варяги (скандинавы), с которыми велась активная торговля по пути «из варяг в греки».</p>
+                </div>
+                <div class="info-card">
+                    <h3>Занятия</h3>
+                    <p>Подсечно-огневое и пашенное земледелие, скотоводство, бортничество (сбор мёда диких пчёл), охота и рыболовство.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide">
+            <div class="slide-number">Слайд 02</div>
+            <h2>Ответы на вопросы</h2>
+            
+            <div class="qa-block">
+                <div class="question">Как вы думаете, почему славяне называли выращенное в полях зерно житом?</div>
+                <div class="answer">
+                    <p>Слово <strong>«жито»</strong> происходит от общеславянского корня <strong>«жить»</strong> (жизнь). Для древних земледельцев зерно было основой существования, главным источником пропитания. Без урожая хлеба люди были обречены на голодную смерть. Поэтому славяне метафорически назвали зерно «житом» — то есть тем, что дарует саму жизнь, поддерживает её. Зерно отождествлялось с жизнью как таковой.</p>
+                </div>
+            </div>
+
+            <div class="qa-block">
+                <div class="question">Какая связь существовала между развитием хозяйства и возникновением неравенства в обществе?</div>
+                <div class="answer">
+                    <p>Переход от присваивающего хозяйства (охота, собирательство) к производящему (земледелие, скотоводство) привел к появлению <strong>излишков продуктов</strong> (прибавочного продукта). Когда каждое хозяйство могло произвести больше, чем нужно для выживания семьи, появилась возможность накопления богатств.<br><br>
+                    Более сильные, удачливые или старейшины родов начали присваивать эти излишки. Появилась <strong>частная собственность</strong>. Те, кто владел лучшими землями, большими стадами или инструментами, становились богаче и влиятельнее. Бедняки попадали к ним в зависимость. Так развитие хозяйства разрушило первобытное равенство и привело к социальному расслоению общества на знатных и простых общинников.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide">
+            <div class="slide-number">Слайд 03</div>
+            <h2>Религиозные верования славян</h2>
+            
+            <div class="qa-block">
+                <div class="question">Что вы знаете о религиозных верованиях славян?</div>
+                <div class="answer">
+                    <p>Древние восточные славяне были <strong>язычниками</strong>. Они обожествляли силы природы, верили в духов и поклонялись множеству богов (политеизм). Их верования включали:</p>
+                    <ul>
+                        <li><strong>Пантеон богов:</strong> Перун — бог грома, молнии и покровитель дружины; Даждьбог и Ярило — боги солнца и плодородия; Велес (Волос) — бог скотоводства, богатства и подземного мира; Сварог — бог огня и кузнечного дела; Мокошь — единственное женское божество пантеона, покровительница прядения, судьбы и плодородия.</li>
+                        <li><strong>Анимизм и духи:</strong> Славяне верили, что всё вокруг населено духами. В лесах жили лешие, в воде — водяные и русалки, в домах — домовые, в болотах — кикиморы.</li>
+                        <li><strong>Священные места:</strong> Молитвы совершались не в храмах, а на природе — в священных рощах, у родников, а также в специальных святилищах (капищах), где стояли деревянные или каменные идолы.</li>
+                        <li><strong>Обряды и праздники:</strong> Религия была тесно связана с земледельческим циклом. Праздновались дни зимнего и летнего солнцестояния (Коляда, Купала), весеннего равноденствия (Масленица). Проводились жертвоприношения (требы) — богам подносили хлеб, мёд, мясо, а иногда и животных.</li>
+                        <li><strong>Жрецы:</strong> Обряды проводили волхвы — жрецы, которые считались посредниками между людьми и богами, обладали знаниями о будущем и природе.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
     </div>
-  </section>
 
-  <section class="slide">
-    <h2>Практика</h2>
-    <ul>
-      <li>Разбери по составу: <b>подоконник, лесной, прочитать</b></li>
-      <li>Определи способ образования: <b>синь, пароход, подоконник</b></li>
-    </ul>
-  </section>
-
-  <section class="slide">
-    <h2>Итог</h2>
-    <ul>
-      <li><b>Морфемика</b> — состав слова</li>
-      <li><b>Словообразование</b> — способ появления нового слова</li>
-      <li><b>Окончание</b> — только форма, не новое слово</li>
-    </ul>
-  </section>
-
-</div>
-
-<div class="nav">
-  <button onclick="prev()" aria-label="Назад">◀</button>
-  <div class="dots" id="dots"></div>
-  <span class="counter" id="counter">1 / 8</span>
-  <button onclick="next()" aria-label="Вперёд">▶</button>
 </div>
 
 <script>
-/* ================= ЗВЁЗДНОЕ НЕБО ================= */
-(() => {
-  const canvas = document.getElementById('stars');
-  const ctx = canvas.getContext('2d');
-  let W, H, stars = [], shooting = [], dpr;
-
-  function resize() {
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
-    W = canvas.width = innerWidth * dpr;
-    H = canvas.height = innerHeight * dpr;
-    canvas.style.width = innerWidth + 'px';
-    canvas.style.height = innerHeight + 'px';
-    buildStars();
-  }
-
-  function buildStars() {
-    const count = Math.floor((innerWidth * innerHeight) / 5500);
-    stars = Array.from({ length: count }, () => ({
-      x: Math.random() * W,
-      y: Math.random() * H,
-      r: (Math.random() * 1.4 + 0.3) * dpr,
-      a: Math.random() * 0.7 + 0.15,
-      tw: Math.random() * Math.PI * 2,
-      ts: Math.random() * 0.02 + 0.005,
-      hue: Math.random() < 0.7 ? 210 : (Math.random() < 0.5 ? 330 : 270)
-    }));
-  }
-
-  function spawnShooting() {
-    if (shooting.length > 2) return;
-    shooting.push({
-      x: Math.random() * W * 0.7,
-      y: Math.random() * H * 0.4,
-      len: (Math.random() * 120 + 80) * dpr,
-      speed: (Math.random() * 8 + 9) * dpr,
-      a: 1,
-      angle: Math.PI / 4 + (Math.random() * 0.2 - 0.1)
-    });
-  }
-  setInterval(spawnShooting, 4200);
-
-  function draw() {
-    ctx.clearRect(0, 0, W, H);
-
-    // звёзды
-    for (const s of stars) {
-      s.tw += s.ts;
-      const alpha = s.a * (0.55 + 0.45 * Math.sin(s.tw));
-      ctx.beginPath();
-      ctx.fillStyle = `hsla(${s.hue}, 100%, 88%, ${alpha})`;
-      ctx.shadowBlur = s.r * 4;
-      ctx.shadowColor = `hsla(${s.hue}, 100%, 80%, ${alpha})`;
-      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-      ctx.fill();
-    }
-    ctx.shadowBlur = 0;
-
-    // падающие звёзды
-    for (let i = shooting.length - 1; i >= 0; i--) {
-      const m = shooting[i];
-      const dx = Math.cos(m.angle) * m.len;
-      const dy = Math.sin(m.angle) * m.len;
-      const grad = ctx.createLinearGradient(m.x, m.y, m.x - dx, m.y - dy);
-      grad.addColorStop(0, `rgba(255,255,255,${m.a})`);
-      grad.addColorStop(0.4, `rgba(94,231,255,${m.a * 0.6})`);
-      grad.addColorStop(1, 'rgba(94,231,255,0)');
-      ctx.strokeStyle = grad;
-      ctx.lineWidth = 1.6 * dpr;
-      ctx.lineCap = 'round';
-      ctx.beginPath();
-      ctx.moveTo(m.x, m.y);
-      ctx.lineTo(m.x - dx, m.y - dy);
-      ctx.stroke();
-
-      m.x += Math.cos(m.angle) * m.speed;
-      m.y += Math.sin(m.angle) * m.speed;
-      m.a -= 0.012;
-      if (m.a <= 0 || m.x > W + 200 || m.y > H + 200) shooting.splice(i, 1);
+    // --- STAR GENERATOR ---
+    function createStars() {
+        const container = document.getElementById('stars-container');
+        const starCount = 250;
+        
+        for (let i = 0; i < starCount; i++) {
+            const star = document.createElement('div');
+            star.classList.add('star');
+            
+            // Random size between 1px and 3px
+            const size = Math.random() * 2.5 + 0.5;
+            star.style.width = `${size}px`;
+            star.style.height = `${size}px`;
+            
+            // Random position
+            star.style.left = `${Math.random() * 100}%`;
+            star.style.top = `${Math.random() * 100}%`;
+            
+            // Random animation duration and delay
+            const duration = Math.random() * 4 + 2;
+            const delay = Math.random() * 5;
+            star.style.animationDuration = `${duration}s`;
+            star.style.animationDelay = `${delay}s`;
+            
+            container.appendChild(star);
+        }
     }
 
-    requestAnimationFrame(draw);
-  }
-
-  addEventListener('resize', resize);
-  resize();
-  draw();
-})();
-
-/* ================= ПРЕЗЕНТАЦИЯ ================= */
-(() => {
-  const slides = Array.from(document.querySelectorAll('.slide'));
-  const counter = document.getElementById('counter');
-  const dotsBox = document.getElementById('dots');
-  const progressBar = document.getElementById('progressBar');
-  let current = 0;
-  let animating = false;
-
-  slides.forEach((_, i) => {
-    const d = document.createElement('button');
-    d.className = 'dot' + (i === 0 ? ' active' : '');
-    d.setAttribute('aria-label', 'Слайд ' + (i + 1));
-    d.addEventListener('click', () => go(i));
-    dotsBox.appendChild(d);
-  });
-  const dots = Array.from(dotsBox.children);
-
-  function updateUI() {
-    counter.textContent = (current + 1) + ' / ' + slides.length;
-    progressBar.style.width = ((current + 1) / slides.length * 100) + '%';
-    dots.forEach((d, i) => d.classList.toggle('active', i === current));
-  }
-
-  function go(n) {
-    if (animating) return;
-    n = (n + slides.length) % slides.length;
-    if (n === current) return;
-    animating = true;
-
-    const old = slides[current];
-    old.classList.add('leaving');
-    old.classList.remove('active');
-
-    current = n;
-    const fresh = slides[current];
-    fresh.scrollTop = 0;
-    fresh.classList.remove('leaving');
-    // форс-рефлоу, чтобы анимация появления сработала заново
-    void fresh.offsetWidth;
-    fresh.classList.add('active');
-
-    updateUI();
-
-    setTimeout(() => {
-      old.classList.remove('leaving');
-      animating = false;
-    }, 480);
-  }
-
-  function next() { go(current + 1); }
-  function prev() { go(current - 1); }
-
-  document.addEventListener('keydown', e => {
-    if (['ArrowRight', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); next(); }
-    if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); prev(); }
-    if (e.key === 'Home') go(0);
-    if (e.key === 'End') go(slides.length - 1);
-  });
-
-  // свайпы
-  const stage = document.getElementById('stage');
-  let startX = 0, startY = 0, swiping = false;
-
-  stage.addEventListener('touchstart', e => {
-    if (e.touches.length !== 1) return;
-    startX = e.touches[0].clientX;
-    startY = e.touches[0].clientY;
-    swiping = true;
-  }, { passive: true });
-
-  stage.addEventListener('touchend', e => {
-    if (!swiping) return;
-    swiping = false;
-    const dx = e.changedTouches[0].clientX - startX;
-    const dy = e.changedTouches[0].clientY - startY;
-    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.4) {
-      dx < 0 ? next() : prev();
+    // --- SLIDE NAVIGATION ---
+    function showSection(sectionId) {
+        // Hide all sections
+        document.querySelectorAll('.slide-section').forEach(section => {
+            section.classList.remove('active');
+        });
+        
+        // Deactivate all buttons
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+            btn.classList.remove('active');
+        });
+        
+        // Show target section
+        document.getElementById(`section-${sectionId}`).classList.add('active');
+        
+        // Activate clicked button
+        document.querySelector(`.nav-btn.${sectionId}`).classList.add('active');
+        
+        // Scroll to top smoothly
+        window.scrollTo({ top: 0, behavior: 'smooth' });
     }
-  }, { passive: true });
 
-  // колесо мыши
-  let wheelLock = false;
-  stage.addEventListener('wheel', e => {
-    if (Math.abs(e.deltaY) < 25) return;
-    if (wheelLock) return;
-    wheelLock = true;
-    e.deltaY > 0 ? next() : prev();
-    setTimeout(() => wheelLock = false, 650);
-  }, { passive: true });
-
-  updateUI();
-})();
+    // Initialize stars on load
+    window.onload = createStars;
 </script>
 
 </body>
