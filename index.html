@@ -1,649 +1,421 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Междисциплинарная презентация</title>
-    <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Manrope:wght@300;400;600;800&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --bg-dark: #0b0f19;
-            --accent-bio: #10b981;
-            --accent-rus: #3b82f6;
-            --accent-hist: #f59e0b;
-            --text-main: #f8fafc;
-            --text-muted: #94a3b8;
-            --card-bg: rgba(255, 255, 255, 0.04);
-            --card-border: rgba(255, 255, 255, 0.08);
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Manrope', sans-serif;
-            background-color: var(--bg-dark);
-            color: var(--text-main);
-            overflow-x: hidden;
-            line-height: 1.6;
-        }
-
-        /* --- STARS BACKGROUND --- */
-        #stars-container {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: -1;
-            pointer-events: none;
-        }
-
-        .star {
-            position: absolute;
-            background-color: #ffffff;
-            border-radius: 50%;
-            animation: twinkle infinite ease-in-out;
-        }
-
-        @keyframes twinkle {
-            0%, 100% { opacity: 0.2; transform: scale(0.8); }
-            50% { opacity: 1; transform: scale(1.2); box-shadow: 0 0 10px rgba(255,255,255,0.8); }
-        }
-
-        /* --- LAYOUT & NAVIGATION --- */
-        .presentation-wrapper {
-            max-width: 1000px;
-            margin: 0 auto;
-            padding: 40px 20px 100px;
-        }
-
-        .nav-bar {
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            display: flex;
-            justify-content: center;
-            gap: 15px;
-            padding: 20px;
-            background: rgba(11, 15, 25, 0.8);
-            backdrop-filter: blur(15px);
-            border-bottom: 1px solid var(--card-border);
-            margin-bottom: 60px;
-            border-radius: 0 0 20px 20px;
-        }
-
-        .nav-btn {
-            font-family: 'Unbounded', sans-serif;
-            font-weight: 600;
-            font-size: 14px;
-            padding: 10px 24px;
-            border: 1px solid var(--card-border);
-            background: transparent;
-            color: var(--text-muted);
-            border-radius: 30px;
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-
-        .nav-btn:hover, .nav-btn.active {
-            color: #fff;
-            transform: translateY(-2px);
-        }
-
-        .nav-btn.bio:hover, .nav-btn.bio.active { background: var(--accent-bio); border-color: var(--accent-bio); box-shadow: 0 5px 20px rgba(16, 185, 129, 0.3); }
-        .nav-btn.rus:hover, .nav-btn.rus.active { background: var(--accent-rus); border-color: var(--accent-rus); box-shadow: 0 5px 20px rgba(59, 130, 246, 0.3); }
-        .nav-btn.hist:hover, .nav-btn.hist.active { background: var(--accent-hist); border-color: var(--accent-hist); box-shadow: 0 5px 20px rgba(245, 158, 11, 0.3); }
-
-        /* --- SLIDES --- */
-        .slide-section {
-            display: none;
-            animation: fadeIn 0.6s ease-out forwards;
-        }
-
-        .slide-section.active {
-            display: block;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(30px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        .slide {
-            background: var(--card-bg);
-            border: 1px solid var(--card-border);
-            border-radius: 24px;
-            padding: 50px;
-            margin-bottom: 40px;
-            backdrop-filter: blur(10px);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-
-        .slide:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
-        }
-
-        .slide-number {
-            font-family: 'Unbounded', sans-serif;
-            font-size: 12px;
-            font-weight: 600;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            margin-bottom: 15px;
-            opacity: 0.6;
-        }
-
-        h1 {
-            font-family: 'Unbounded', sans-serif;
-            font-weight: 800;
-            font-size: 42px;
-            line-height: 1.2;
-            margin-bottom: 20px;
-        }
-
-        h2 {
-            font-family: 'Unbounded', sans-serif;
-            font-weight: 600;
-            font-size: 28px;
-            margin-bottom: 25px;
-        }
-
-        h3 {
-            font-family: 'Unbounded', sans-serif;
-            font-weight: 600;
-            font-size: 20px;
-            margin-bottom: 15px;
-        }
-
-        p {
-            font-weight: 300;
-            font-size: 17px;
-            color: var(--text-muted);
-            margin-bottom: 20px;
-        }
-
-        strong {
-            font-weight: 600;
-            color: var(--text-main);
-        }
-
-        .highlight-text {
-            font-weight: 400;
-            font-size: 19px;
-            color: var(--text-main);
-        }
-
-        /* Subject Colors */
-        .bio-theme h1, .bio-theme h2, .bio-theme h3 { color: var(--accent-bio); }
-        .rus-theme h1, .rus-theme h2, .rus-theme h3 { color: var(--accent-rus); }
-        .hist-theme h1, .hist-theme h2, .hist-theme h3 { color: var(--accent-hist); }
-
-        .bio-theme .slide { border-top: 3px solid var(--accent-bio); }
-        .rus-theme .slide { border-top: 3px solid var(--accent-rus); }
-        .hist-theme .slide { border-top: 3px solid var(--accent-hist); }
-
-        /* --- SPECIFIC ELEMENTS --- */
-        .grid-2 {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 25px;
-            margin-top: 20px;
-        }
-
-        .info-card {
-            background: rgba(255,255,255,0.03);
-            border: 1px solid var(--card-border);
-            border-radius: 16px;
-            padding: 25px;
-        }
-
-        .info-card h3 {
-            font-size: 16px;
-            margin-bottom: 10px;
-        }
-
-        .info-card p {
-            font-size: 15px;
-            margin-bottom: 0;
-        }
-
-        ul {
-            list-style: none;
-            padding: 0;
-        }
-
-        ul li {
-            position: relative;
-            padding-left: 25px;
-            margin-bottom: 12px;
-            font-weight: 300;
-            color: var(--text-muted);
-            font-size: 17px;
-        }
-
-        ul li::before {
-            content: '✦';
-            position: absolute;
-            left: 0;
-            top: 2px;
-            font-size: 12px;
-        }
-
-        .bio-theme ul li::before { color: var(--accent-bio); }
-        .rus-theme ul li::before { color: var(--accent-rus); }
-        .hist-theme ul li::before { color: var(--accent-hist); }
-
-        /* Russian Language Task Styles */
-        .task-row {
-            background: rgba(59, 130, 246, 0.05);
-            border: 1px solid rgba(59, 130, 246, 0.2);
-            border-radius: 16px;
-            padding: 30px;
-            margin-bottom: 30px;
-        }
-
-        .words-list {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin-bottom: 20px;
-        }
-
-        .word-chip {
-            font-family: 'Manrope', sans-serif;
-            font-weight: 600;
-            font-size: 16px;
-            padding: 8px 18px;
-            background: rgba(255,255,255,0.05);
-            border: 1px solid var(--card-border);
-            border-radius: 30px;
-            color: var(--text-main);
-            transition: all 0.3s;
-        }
-
-        .word-chip.extra {
-            background: rgba(239, 68, 68, 0.15);
-            border-color: #ef4444;
-            color: #fca5a5;
-            text-decoration: line-through;
-            text-decoration-color: #ef4444;
-        }
-
-        .explanation-box {
-            background: rgba(0,0,0,0.2);
-            border-left: 3px solid var(--accent-rus);
-            padding: 15px 20px;
-            border-radius: 0 10px 10px 0;
-        }
-
-        .explanation-box p {
-            margin-bottom: 0;
-            font-size: 15px;
-            color: #cbd5e1;
-        }
-
-        /* Q&A History Styles */
-        .qa-block {
-            margin-bottom: 30px;
-        }
-
-        .question {
-            font-family: 'Unbounded', sans-serif;
-            font-weight: 600;
-            font-size: 18px;
-            color: var(--accent-hist);
-            margin-bottom: 15px;
-            display: flex;
-            align-items: flex-start;
-            gap: 10px;
-        }
-
-        .question::before {
-            content: '?';
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            min-width: 30px;
-            height: 30px;
-            background: var(--accent-hist);
-            color: var(--bg-dark);
-            border-radius: 50%;
-            font-size: 16px;
-            font-weight: 800;
-        }
-
-        .answer {
-            padding-left: 40px;
-            font-size: 16px;
-            color: var(--text-muted);
-            font-weight: 300;
-        }
-
-        .cover-slide {
-            text-align: center;
-            padding: 80px 50px;
-            background: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.01) 100%);
-        }
-
-        .cover-slide h1 {
-            font-size: 48px;
-            background: linear-gradient(to right, var(--accent-bio), var(--accent-rus), var(--accent-hist));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            margin-bottom: 15px;
-        }
-
-        @media (max-width: 768px) {
-            .slide { padding: 30px 20px; }
-            h1 { font-size: 28px; }
-            h2 { font-size: 22px; }
-            .grid-2 { grid-template-columns: 1fr; }
-            .nav-bar { flex-direction: column; align-items: center; gap: 10px; }
-            .cover-slide h1 { font-size: 32px; }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>История Руси — космическая презентация</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Manrope:wght@300;400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#040412;
+  --gold:#f5c96a;
+  --violet:#8b7bff;
+  --cyan:#6ee7ff;
+  --ink:#e9e9f7;
+  --muted:#a9aac9;
+  --glass:rgba(255,255,255,.045);
+  --line:rgba(255,255,255,.10);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:'Manrope',sans-serif;
+  overflow:hidden;
+}
+/* ---------- космический фон ---------- */
+.nebula{position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+   radial-gradient(900px 600px at 12% 18%, rgba(139,123,255,.16), transparent 60%),
+   radial-gradient(800px 550px at 88% 12%, rgba(110,231,255,.10), transparent 60%),
+   radial-gradient(1000px 700px at 75% 85%, rgba(245,201,106,.08), transparent 60%),
+   radial-gradient(700px 500px at 20% 80%, rgba(255,105,180,.07), transparent 60%);
+}
+#stars{position:fixed;inset:0;z-index:1;pointer-events:none}
+.meteor{
+  position:fixed;z-index:2;pointer-events:none;
+  width:170px;height:2px;border-radius:2px;
+  background:linear-gradient(90deg,rgba(255,255,255,0),#fff 75%,#fff);
+  transform:rotate(-34deg);
+  filter:drop-shadow(0 0 8px rgba(160,220,255,.9));
+  animation:fall var(--t,1.6s) cubic-bezier(.2,.6,.4,1) forwards;
+  opacity:0;
+}
+.meteor::after{content:"";position:absolute;right:-2px;top:-2px;width:6px;height:6px;border-radius:50%;
+  background:#fff;box-shadow:0 0 14px 4px rgba(170,225,255,.9)}
+@keyframes fall{
+  0%{opacity:0;transform:rotate(-34deg) translateX(40px)}
+  12%{opacity:1}
+  100%{opacity:0;transform:rotate(-34deg) translateX(-70vw)}
+}
+/* ---------- планета на обложке ---------- */
+.planet{position:fixed;right:-140px;bottom:-160px;width:420px;height:420px;border-radius:50%;z-index:1;pointer-events:none;
+  background:radial-gradient(circle at 32% 30%, #3a2f7c, #120b33 65%, #070518);
+  box-shadow:inset -30px -20px 80px rgba(0,0,0,.7), 0 0 90px rgba(139,123,255,.25);}
+.planet::before{content:"";position:absolute;left:-24%;top:52%;width:150%;height:60px;border-radius:50%;
+  border:2px solid rgba(245,201,106,.5);transform:rotate(-18deg);box-shadow:0 0 30px rgba(245,201,106,.25)}
+/* ---------- слайды ---------- */
+.deck{position:fixed;inset:0;z-index:5}
+.slide{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  padding:76px 7vw 96px;opacity:0;pointer-events:none;
+  transform:translateY(34px) scale(.985);
+  transition:opacity .7s ease, transform .7s ease;
+}
+.slide.active{opacity:1;pointer-events:auto;transform:none}
+.inner{width:100%;max-width:1180px}
+.r{opacity:0;transform:translateY(26px);transition:opacity .8s ease var(--d,0s), transform .8s ease var(--d,0s)}
+.slide.active .r{opacity:1;transform:none}
+/* ---------- типографика ---------- */
+.kicker{font-family:'Manrope';font-weight:800;font-size:13px;letter-spacing:.34em;text-transform:uppercase;color:var(--gold)}
+h1,h2{font-family:'Unbounded';line-height:1.12}
+h1{font-weight:800;font-size:clamp(34px,5.4vw,64px);letter-spacing:-.01em}
+h2{font-weight:600;font-size:clamp(24px,3.4vw,40px);margin:10px 0 22px}
+.grad{background:linear-gradient(92deg,#fff 5%,var(--gold) 45%,var(--cyan) 95%);-webkit-background-clip:text;background-clip:text;color:transparent}
+p,li{font-weight:300;font-size:clamp(15px,1.35vw,18px);color:var(--muted);line-height:1.65}
+b,strong{color:var(--ink);font-weight:600}
+/* ---------- компоненты ---------- */
+.grid{display:grid;gap:22px}
+.two{grid-template-columns:1.1fr .9fr}
+.cards{grid-template-columns:1fr 1fr}
+.card{
+  background:var(--glass);border:1px solid var(--line);border-radius:24px;padding:26px 28px;
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  box-shadow:0 20px 60px rgba(0,0,0,.35);
+}
+.card h3{font-family:'Unbounded';font-weight:600;font-size:19px;margin-bottom:12px;color:#fff}
+.qnum{font-family:'Unbounded';font-weight:800;font-size:44px;color:transparent;
+  -webkit-text-stroke:1.5px var(--gold);margin-bottom:14px;display:block}
+ul.facts{list-style:none;display:grid;gap:12px}
+ul.facts li{padding-left:26px;position:relative}
+ul.facts li::before{content:"✦";position:absolute;left:0;top:0;color:var(--violet)}
+ul.facts li b{color:var(--gold)}
+.quote{border-left:3px solid var(--gold);padding:16px 22px;border-radius:0 18px 18px 0;
+  background:linear-gradient(90deg,rgba(245,201,106,.08),transparent);
+  font-weight:300;font-style:italic;font-size:clamp(16px,1.6vw,20px);color:#f3ead2}
+.quote span{display:block;margin-top:8px;font-style:normal;font-size:13px;font-weight:600;color:var(--gold);letter-spacing:.08em}
+figure{margin:0}
+.imgframe{border-radius:20px;overflow:hidden;border:1px solid var(--line);
+  box-shadow:0 24px 70px rgba(0,0,0,.5), 0 0 0 1px rgba(139,123,255,.15), 0 0 40px rgba(139,123,255,.12);
+  background:#0b0b1e}
+.imgframe img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .8s ease}
+.imgframe:hover img{transform:scale(1.05)}
+figcaption{margin-top:10px;font-size:12.5px;color:#7d7ea6;letter-spacing:.04em}
+/* таймлайн */
+.timeline{display:flex;gap:14px;margin-top:26px;position:relative}
+.timeline::before{content:"";position:absolute;left:2%;right:2%;top:9px;height:2px;
+  background:linear-gradient(90deg,var(--violet),var(--gold),var(--cyan))}
+.tl{flex:1;text-align:center;position:relative;padding-top:30px}
+.tl::before{content:"";position:absolute;top:3px;left:50%;transform:translateX(-50%);
+  width:14px;height:14px;border-radius:50%;background:var(--gold);box-shadow:0 0 16px var(--gold)}
+.tl .y{font-family:'Unbounded';font-weight:600;font-size:17px;color:#fff}
+.tl .e{font-size:13px;color:var(--muted);margin-top:6px;font-weight:300;line-height:1.45}
+/* чипы */
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.chip{font-size:12.5px;font-weight:600;letter-spacing:.06em;padding:8px 16px;border-radius:999px;
+  border:1px solid var(--line);background:var(--glass);color:var(--cyan)}
+.chip.gold{color:var(--gold);border-color:rgba(245,201,106,.35)}
+/* навигация */
+.nav-btn{position:fixed;top:50%;transform:translateY(-50%);z-index:9;width:52px;height:52px;border-radius:50%;
+  border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(10px);color:#fff;font-size:22px;cursor:pointer;
+  transition:.3s;display:flex;align-items:center;justify-content:center}
+.nav-btn:hover{background:rgba(139,123,255,.25);border-color:var(--violet);box-shadow:0 0 24px rgba(139,123,255,.4)}
+#prev{left:18px}#next{right:18px}
+.dots{position:fixed;bottom:26px;left:50%;transform:translateX(-50%);display:flex;gap:10px;z-index:9}
+.dot{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.18);cursor:pointer;transition:.3s;border:none}
+.dot.on{background:var(--gold);box-shadow:0 0 12px var(--gold);transform:scale(1.35)}
+#bar{position:fixed;top:0;left:0;height:3px;z-index:10;width:0;
+  background:linear-gradient(90deg,var(--violet),var(--gold),var(--cyan));box-shadow:0 0 14px rgba(245,201,106,.7);transition:width .5s ease}
+#counter{position:fixed;bottom:22px;right:26px;z-index:9;font-family:'Unbounded';font-size:12px;color:#666a95;letter-spacing:.15em}
+.hint{position:fixed;bottom:24px;left:26px;z-index:9;font-size:12px;color:#666a95;letter-spacing:.06em}
+@media(max-width:860px){
+  .two,.cards{grid-template-columns:1fr}
+  .timeline{flex-wrap:wrap}.tl::before{display:none}.timeline::before{display:none}
+  .slide{padding:64px 6vw 90px}
+}
+</style>
 </head>
 <body>
+<div class="nebula"></div>
+<canvas id="stars"></canvas>
+<div class="planet"></div>
+<div id="bar"></div>
 
-<div id="stars-container"></div>
+<div class="deck">
 
-<nav class="nav-bar">
-    <button class="nav-btn bio active" onclick="showSection('bio')">Биология</button>
-    <button class="nav-btn rus" onclick="showSection('rus')">Русский язык</button>
-    <button class="nav-btn hist" onclick="showSection('hist')">История</button>
-</nav>
-
-<div class="presentation-wrapper">
-
-    <!-- ================= BIOLOGY SECTION ================= -->
-    <div id="section-bio" class="slide-section bio-theme active">
-        
-        <div class="slide cover-slide">
-            <div class="slide-number">Раздел 01 / Биология</div>
-            <h1>Побег. Развитие побега из почки.</h1>
-            <p class="highlight-text">Строение, функции и механизмы роста вегетативных органов растения</p>
-        </div>
-
-        <div class="slide">
-            <div class="slide-number">Слайд 01</div>
-            <h2>Что такое побег?</h2>
-            <p><strong>Побег</strong> — это сложный вегетативный орган высших растений, состоящий из стебля с расположенными на нём листьями и почками. Побег обеспечивает фотосинтез, транспорт веществ и рост растения в высоту.</p>
-            
-            <div class="grid-2">
-                <div class="info-card">
-                    <h3>Стебель</h3>
-                    <p>Осевой орган побега. Выполняет опорную функцию, проводит воду и минеральные вещества от корней к листьям, а органические — обратно.</p>
-                </div>
-                <div class="info-card">
-                    <h3>Листья</h3>
-                    <p>Боковые органы побега. Главные функции: фотосинтез, газообмен и испарение воды (транспирация).</p>
-                </div>
-                <div class="info-card">
-                    <h3>Узел</h3>
-                    <p>Участок стебля, на котором развиваются один или несколько листьев.</p>
-                </div>
-                <div class="info-card">
-                    <h3>Междоузлие</h3>
-                    <p>Участок стебля между двумя соседними узлами. Определяет длину и густоту расположения листьев.</p>
-                </div>
-            </div>
-        </div>
-
-        <div class="slide">
-            <div class="slide-number">Слайд 02</div>
-            <h2>Виды почек</h2>
-            <p>Почка — это зачаточный побег. В зависимости от расположения и функций они делятся на несколько типов:</p>
-            <ul>
-                <li><strong>Верхушечные (апикальные)</strong> — находятся на конце побега, обеспечивают его рост в длину.</li>
-                <li><strong>Пазушные (боковые)</strong> — расположены в пазухах листьев, дают начало боковым ветвям.</li>
-                <li><strong>Придаточные</strong> — развиваются вне пазух листьев (на корнях, стеблях, листьях).</li>
-                <li><strong>Вегетативные</strong> — содержат зачатки стебля и листьев.</li>
-                <li><strong>Генеративные (цветочные)</strong> — содержат зачатки цветков или соцветий.</li>
-            </ul>
-        </div>
-
-        <div class="slide">
-            <div class="slide-number">Слайд 03</div>
-            <h2>Строение почки</h2>
-            <p>Если разрезать вегетативную почку вдоль, можно увидеть её внутреннее устройство:</p>
-            <div class="grid-2">
-                <div class="info-card">
-                    <h3>Почечные чешуи</h3>
-                    <p>Плотные видоизменённые наружные листья, защищающие нежные внутренние части почки от высыхания, холода и повреждений.</p>
-                </div>
-                <div class="info-card">
-                    <h3>Зачаточный стебель</h3>
-                    <p>Короткая ось будущей ветви, на которой плотно прижаты друг к другу зачаточные листья.</p>
-                </div>
-                <div class="info-card">
-                    <h3>Зачаточные листья</h3>
-                    <p>Маленькие, свернутые листочки, которые развернутся при распускании почки.</p>
-                </div>
-                <div class="info-card">
-                    <h3>Конус нарастания</h3>
-                    <p>Образовательная ткань (меристема) на верхушке зачаточного стебля. За счёт деления её клеток побег растёт.</p>
-                </div>
-            </div>
-        </div>
-
-        <div class="slide">
-            <div class="slide-number">Слайд 04</div>
-            <h2>Развитие побега из почки</h2>
-            <p class="highlight-text">Процесс превращения покоящейся почки в полноценный побег происходит весной и включает несколько этапов:</p>
-            <ul>
-                <li><strong>Набухание:</strong> С наступлением тепла клетки начинают активно поглощать воду, почка увеличивается в размерах.</li>
-                <li><strong>Раскрытие:</strong> Почечные чешуи раздвигаются и опадают (на ветке остаются почечные кольца — следы от них).</li>
-                <li><strong>Рост междоузлий:</strong> Клетки конуса нарастания интенсивно делятся. Зачаточный стебель удлиняется, раздвигая зачаточные листья.</li>
-                <li><strong>Разворачивание листьев:</strong> Молодые листья увеличиваются в площади, зеленеют и начинают осуществлять фотосинтез.</li>
-                <li><strong>Формирование новых почек:</strong> В пазухах новых листьев закладываются новые пазушные почки, завершая цикл развития побега.</li>
-            </ul>
-        </div>
-
+  <!-- 1. ОБЛОЖКА -->
+  <section class="slide active">
+    <div class="inner" style="text-align:center">
+      <div class="kicker r" style="--d:.05s">История · IX–X века · Эпоха становления Руси</div>
+      <h1 class="r" style="--d:.15s;margin-top:18px">Звёздный путь<br><span class="grad">Древней Руси</span></h1>
+      <p class="r" style="--d:.3s;max-width:640px;margin:22px auto 0;font-size:clamp(16px,1.6vw,20px)">
+        Два вопроса, на которые мы ответим: <b>какие факты летописи</b> учёные связывают
+        с образованием государства Русь — и <b>почему внешнюю политику князя Олега</b> считают успешной.
+      </p>
+      <div class="chips r" style="--d:.45s;justify-content:center">
+        <span class="chip gold">✦ «Повесть временных лет»</span>
+        <span class="chip">✦ 862 · Призвание варягов</span>
+        <span class="chip">✦ 882 · Объединение Руси</span>
+        <span class="chip gold">✦ 907 · Поход на Царьград</span>
+      </div>
     </div>
+  </section>
 
-
-    <!-- ================= RUSSIAN LANGUAGE SECTION ================= -->
-    <div id="section-rus" class="slide-section rus-theme">
-        
-        <div class="slide cover-slide">
-            <div class="slide-number">Раздел 02 / Русский язык</div>
-            <h1>Способы образования слов</h1>
-            <p class="highlight-text">Поиск лишнего слова в ряду по морфемному способу словообразования</p>
+  <!-- 2. ДВА ВОПРОСА -->
+  <section class="slide">
+    <div class="inner">
+      <div class="kicker r">Вопросы к обсуждению</div>
+      <h2 class="r" style="--d:.1s">Два вопроса — <span class="grad">две орбиты</span> одной темы</h2>
+      <div class="grid cards">
+        <div class="card r" style="--d:.2s">
+          <span class="qnum">01</span>
+          <h3>Факты летописи и рождение государства</h3>
+          <p>Какие известные из летописи факты учёные связывают с образованием государства <b>Русь</b>?</p>
         </div>
-
-        <div class="slide">
-            <div class="slide-number">Задание 01</div>
-            <h2>Ряд 1: Прилагательные</h2>
-            <div class="task-row">
-                <div class="words-list">
-                    <span class="word-chip">подводный</span>
-                    <span class="word-chip">пришкольный</span>
-                    <span class="word-chip extra">лесной</span>
-                    <span class="word-chip">загородный</span>
-                </div>
-                <div class="explanation-box">
-                    <p><strong>Лишнее слово: лесной.</strong><br><br>
-                    <strong>Обоснование:</strong> Слова «подводный» (под + вод + ный), «пришкольный» (при + школ + ьн + ый) и «загородный» (за + город + ный) образованы <strong>приставочно-суффиксальным способом</strong> (одновременно добавлены приставка и суффикс).<br><br>
-                    Слово «лесной» (лес + ной) образовано <strong>суффиксальным способом</strong> от существительного «лес» только с помощью суффикса <em>-н-</em>. Приставки здесь нет.</p>
-                </div>
-            </div>
+        <div class="card r" style="--d:.32s">
+          <span class="qnum">02</span>
+          <h3>Политика князя Олега</h3>
+          <p>Почему внешнюю политику князя <b>Олега Вещего</b> можно считать успешной?</p>
         </div>
-
-        <div class="slide">
-            <div class="slide-number">Задание 02</div>
-            <h2>Ряд 2: Существительные</h2>
-            <div class="task-row">
-                <div class="words-list">
-                    <span class="word-chip">бег</span>
-                    <span class="word-chip">выход</span>
-                    <span class="word-chip extra">синь</span>
-                    <span class="word-chip">домик</span>
-                </div>
-                <div class="explanation-box">
-                    <p><strong>Лишнее слово: синь.</strong><br><br>
-                    <strong>Обоснование:</strong> Слово «синь» образовано путём <strong>перехода из одной части речи в другую</strong> (субстантивация) — от прилагательного «синий» без использования каких-либо аффиксов (нулевая деривация).<br><br>
-                    Остальные слова образованы классическими морфемными способами: «бег» — <strong>бессуффиксный способ</strong> (от глагола «бежать», усечение основы), «выход» — <strong>приставочный способ</strong> (приставка вы- + ход), «домик» — <strong>суффиксальный способ</strong> (суффикс -ик-).</p>
-                </div>
-            </div>
-        </div>
-
-        <div class="slide">
-            <div class="slide-number">Задание 03</div>
-            <h2>Ряд 3: Сложные слова</h2>
-            <div class="task-row">
-                <div class="words-list">
-                    <span class="word-chip">пароход</span>
-                    <span class="word-chip extra">диван-кровать</span>
-                    <span class="word-chip">землетрясение</span>
-                    <span class="word-chip">пылесос</span>
-                </div>
-                <div class="explanation-box">
-                    <p><strong>Лишнее слово: диван-кровать.</strong><br><br>
-                    <strong>Обоснование:</strong> Слова «пароход» (пар + о + ход), «землетрясение» (земл + е + трясение) и «пылесос» (пыл + е + сос) образованы <strong>сложением основ</strong> с использованием соединительных гласных <em>-о-</em> или <em>-е-</em>.<br><br>
-                    Слово «диван-кровать» образовано <strong>сложением самостоятельных слов без соединительной гласной</strong> (через дефис). Это принципиально иной подвид способа сложения в русском языке.</p>
-                </div>
-            </div>
-        </div>
-
+      </div>
     </div>
+  </section>
 
-
-    <!-- ================= HISTORY SECTION ================= -->
-    <div id="section-hist" class="slide-section hist-theme">
-        
-        <div class="slide cover-slide">
-            <div class="slide-number">Раздел 03 / История</div>
-            <h1>Восточные славяне и их соседи</h1>
-            <p class="highlight-text">Быт, хозяйство, социальное устройство и верования древних славянских племён</p>
-        </div>
-
-        <div class="slide">
-            <div class="slide-number">Слайд 01</div>
-            <h2>Расселение и соседи</h2>
-            <p>В VI–IX веках восточные славяне расселились на обширной территории Восточно-Европейской равнины. Они делились на множество племенных союзов: поляне, древляне, кривичи, вятичи, словене и другие.</p>
-            
-            <div class="grid-2">
-                <div class="info-card">
-                    <h3>Соседи на Западе и Юге</h3>
-                    <p>Западные славяне, Византийская империя, Болгарское царство. Через Византию славяне перенимали элементы культуры и христианскую веру.</p>
-                </div>
-                <div class="info-card">
-                    <h3>Соседи на Востоке и Юго-Востоке</h3>
-                    <p>Хазарский каганат, Волжская Булгария, кочевые народы степей (печенеги). Хазары собирали дань с некоторых славянских племён.</p>
-                </div>
-                <div class="info-card">
-                    <h3>Соседи на Севере</h3>
-                    <p>Финно-угорские племена (чудь, меря, весь) и варяги (скандинавы), с которыми велась активная торговля по пути «из варяг в греки».</p>
-                </div>
-                <div class="info-card">
-                    <h3>Занятия</h3>
-                    <p>Подсечно-огневое и пашенное земледелие, скотоводство, бортничество (сбор мёда диких пчёл), охота и рыболовство.</p>
-                </div>
-            </div>
-        </div>
-
-        <div class="slide">
-            <div class="slide-number">Слайд 02</div>
-            <h2>Ответы на вопросы</h2>
-            
-            <div class="qa-block">
-                <div class="question">Как вы думаете, почему славяне называли выращенное в полях зерно житом?</div>
-                <div class="answer">
-                    <p>Слово <strong>«жито»</strong> происходит от общеславянского корня <strong>«жить»</strong> (жизнь). Для древних земледельцев зерно было основой существования, главным источником пропитания. Без урожая хлеба люди были обречены на голодную смерть. Поэтому славяне метафорически назвали зерно «житом» — то есть тем, что дарует саму жизнь, поддерживает её. Зерно отождествлялось с жизнью как таковой.</p>
-                </div>
-            </div>
-
-            <div class="qa-block">
-                <div class="question">Какая связь существовала между развитием хозяйства и возникновением неравенства в обществе?</div>
-                <div class="answer">
-                    <p>Переход от присваивающего хозяйства (охота, собирательство) к производящему (земледелие, скотоводство) привел к появлению <strong>излишков продуктов</strong> (прибавочного продукта). Когда каждое хозяйство могло произвести больше, чем нужно для выживания семьи, появилась возможность накопления богатств.<br><br>
-                    Более сильные, удачливые или старейшины родов начали присваивать эти излишки. Появилась <strong>частная собственность</strong>. Те, кто владел лучшими землями, большими стадами или инструментами, становились богаче и влиятельнее. Бедняки попадали к ним в зависимость. Так развитие хозяйства разрушило первобытное равенство и привело к социальному расслоению общества на знатных и простых общинников.</p>
-                </div>
-            </div>
-        </div>
-
-        <div class="slide">
-            <div class="slide-number">Слайд 03</div>
-            <h2>Религиозные верования славян</h2>
-            
-            <div class="qa-block">
-                <div class="question">Что вы знаете о религиозных верованиях славян?</div>
-                <div class="answer">
-                    <p>Древние восточные славяне были <strong>язычниками</strong>. Они обожествляли силы природы, верили в духов и поклонялись множеству богов (политеизм). Их верования включали:</p>
-                    <ul>
-                        <li><strong>Пантеон богов:</strong> Перун — бог грома, молнии и покровитель дружины; Даждьбог и Ярило — боги солнца и плодородия; Велес (Волос) — бог скотоводства, богатства и подземного мира; Сварог — бог огня и кузнечного дела; Мокошь — единственное женское божество пантеона, покровительница прядения, судьбы и плодородия.</li>
-                        <li><strong>Анимизм и духи:</strong> Славяне верили, что всё вокруг населено духами. В лесах жили лешие, в воде — водяные и русалки, в домах — домовые, в болотах — кикиморы.</li>
-                        <li><strong>Священные места:</strong> Молитвы совершались не в храмах, а на природе — в священных рощах, у родников, а также в специальных святилищах (капищах), где стояли деревянные или каменные идолы.</li>
-                        <li><strong>Обряды и праздники:</strong> Религия была тесно связана с земледельческим циклом. Праздновались дни зимнего и летнего солнцестояния (Коляда, Купала), весеннего равноденствия (Масленица). Проводились жертвоприношения (требы) — богам подносили хлеб, мёд, мясо, а иногда и животных.</li>
-                        <li><strong>Жрецы:</strong> Обряды проводили волхвы — жрецы, которые считались посредниками между людьми и богами, обладали знаниями о будущем и природе.</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-
+  <!-- 3. ПОВЕСТЬ ВРЕМЕННЫХ ЛЕТ -->
+  <section class="slide">
+    <div class="inner grid two">
+      <div>
+        <div class="kicker r">Вопрос 1 · Источник</div>
+        <h2 class="r" style="--d:.1s">«Повесть временных лет» — <span class="grad">летопись звёздного масштаба</span></h2>
+        <ul class="facts">
+          <li class="r" style="--d:.2s"><b>Кто создал:</b> составлена около <b>1113 г.</b> monk-летописцем <b>Нестором</b> в Киево-Печерском монастыре.</li>
+          <li class="r" style="--d:.3s"><b>Что сохранила:</b> предания, дружинные песни, тексты договоров с Византией, византийские хронографы, устные сказания.</li>
+          <li class="r" style="--d:.4s"><b>Древнейшие списки:</b> <b>Радзивилловский</b> (XV в., с 600 миниатюрами) и <b>Лаврентьевский</b> (1377 г.).</li>
+          <li class="r" style="--d:.5s"><b>Зачем учёным:</b> именно летописные сюжеты — 862, 882, 907 гг. — служат отправной точкой для изучения рождения Руси.</li>
+        </ul>
+      </div>
+      <div class="r" style="--d:.35s">
+        <figure>
+          <div class="imgframe" style="height:380px"><img src="https://image.qwenlm.ai/public_source/f8c1b6f2-29e9-45cf-92f9-f81f39373618/3a9f2646b-3459-484d-b94c-ad80a090de697190.png" alt="Повесть временных лет"></div>
+          <figcaption>Страница «Повести временных лет» — Радзивилловский летописный свод</figcaption>
+        </figure>
+      </div>
     </div>
+  </section>
 
+  <!-- 4. ЛЕТОПИСНЫЕ ФАКТЫ -->
+  <section class="slide">
+    <div class="inner grid two">
+      <div>
+        <div class="kicker r">Вопрос 1 · Факты</div>
+        <h2 class="r" style="--d:.1s">Что в летописи связывают <span class="grad">с образованием Руси</span></h2>
+        <ul class="facts">
+          <li class="r" style="--d:.2s"><b>862 — призвание варягов:</b> «Земля наша велика и обильна, а наряда в ней нет — да пойдёте к нам княжить и владеть нами». Начало династии <b>Рюрика</b>.</li>
+          <li class="r" style="--d:.28s"><b>882 — Олег соединяет Новгород и Киев:</b> «А Киев да будет мать городов русских» — два центра становятся одним государством.</li>
+          <li class="r" style="--d:.36s"><b>Происхождение имени:</b> «От тех варяг прозвася Руская земля» — летопись прямо связывает название Руси с варягами.</li>
+          <li class="r" style="--d:.44s"><b>Дань и «уставы»:</b> Олег подчиняет радимичей, вятичей, древлян и «пологает дань и уставы» — признаки государственного аппарата.</li>
+          <li class="r" style="--d:.52s"><b>Путь «из варяг в греки»</b> — водная ось, вокруг которой выстроено государство.</li>
+        </ul>
+      </div>
+      <div class="r" style="--d:.3s">
+        <figure>
+          <div class="imgframe" style="height:330px"><img src="https://image.qwenlm.ai/public_source/f8c1b6f2-29e9-45cf-92f9-f81f39373618/0a9f2646b-3459-484d-b94c-ad80a090de694489.png" alt="Богатыри Васнецов"></div>
+          <figcaption>В. М. Васнецов «Богатыри» — образ варяжских дружинников на службе у новых земель</figcaption>
+        </figure>
+        <div class="quote r" style="--d:.5s;margin-top:18px">«В лѣто 6370 [862]… изгнали варягов за море, и не дали им дани, и начали сами собой владеть…»
+          <span>— Повесть временных лет</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. ЧТО ГОВОРЯТ УЧЁНЫЕ -->
+  <section class="slide">
+    <div class="inner">
+      <div class="kicker r">Вопрос 1 · Позиция науки</div>
+      <h2 class="r" style="--d:.1s">Как учёные <span class="grad">трактуют летопись</span></h2>
+      <div class="grid cards">
+        <div class="card r" style="--d:.2s">
+          <h3>⚔ Норманисты</h3>
+          <p>Г. Байер, Г. Миллер (XVIII в.): государство принесли варяги-скандинавы, летописное призвание — исторический факт. Позже А. Шахматов показал, что сказание о призвании — <b>поздняя вставка</b> в «Несторову летопись».</p>
+        </div>
+        <div class="card r" style="--d:.3s">
+          <h3>🛡 Антинорманисты и современная наука</h3>
+          <p>М. В. Ломоносов, а сегодня А. А. Горский: государственность — результат <b>внутреннего развития</b> славян; варягов звали как нейтральных арбитров, и они быстро растворились среди славян.</p>
+        </div>
+        <div class="card r" style="--d:.4s" style2>
+          <h3>⛏ Археология подтверждает</h3>
+          <p>Ладога и <b>Рюриково городище</b> под Новгородом, скандинавские находки, <b>Гнёздово</b> под Смоленском, клады арабских дирхемов — летописная «карта» Руси IX в. проверена раскопками.</p>
+        </div>
+        <div class="card r" style="--d:.5s">
+          <h3>🗺 Вывод</h3>
+          <p>Летописные факты 862 и 882 гг. учёные связывают с образованием Руси как с <b>синтезом</b>: местное развитие + варяжский управленческо-военный элемент + торговый путь «из варяг в греки».</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. ОЛЕГ: ТАЙМЛАЙН -->
+  <section class="slide">
+    <div class="inner">
+      <div class="kicker r">Вопрос 2 · Князь Олег Вещий (879–912)</div>
+      <h2 class="r" style="--d:.1s">Орбита правления: <span class="grad">главные вехи</span></h2>
+      <div class="timeline">
+        <div class="tl r" style="--d:.2s"><div class="y">879</div><div class="e">Рюрик завещает Олега малолетнему Игорю</div></div>
+        <div class="tl r" style="--d:.28s"><div class="y">882</div><div class="e">Захват Киева, убийство Аскольда и Дира, объединение Руси</div></div>
+        <div class="tl r" style="--d:.36s"><div class="y">883</div><div class="e">Подчинение радимичей: «лёг на них дань лёгкую»</div></div>
+        <div class="tl r" style="--d:.44s"><div class="y">892</div><div class="e">Походы против венгров, подчинение вятичей и северян</div></div>
+        <div class="tl r" style="--d:.52s"><div class="y">907</div><div class="e">Поход на Константинополь: дань и привилегии</div></div>
+        <div class="tl r" style="--d:.6s"><div class="y">911</div><div class="e">Первый письменный договор Руси с Византией</div></div>
+      </div>
+      <div class="card r" style="--d:.7s;margin-top:26px">
+        <p><b>Итог внутренней консолидации:</b> Олег освободил полян, древлян и северян от дани Хазарскому каганату —
+        зависимые племена стали подданными единого государства с столицей в Киеве.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. ПОХОД 907 ГОДА -->
+  <section class="slide">
+    <div class="inner grid two">
+      <div>
+        <div class="kicker r">Вопрос 2 · 907 год</div>
+        <h2 class="r" style="--d:.1s">Щит на вратах <span class="grad">Царьграда</span></h2>
+        <ul class="facts">
+          <li class="r" style="--d:.2s"><b>Масштаб:</b> по летописи — «две тысячи ладей», 80 000 воинов (цифры, вероятно, преувеличены, но флот и армия были велики).</li>
+          <li class="r" style="--d:.3s"><b>Хитрость:</b> греки отравили воду иfood; Олег повернул, а затем поставил корабли «на колёса» и с ветром подошёл к стенам — город запросил мира.</li>
+          <li class="r" style="--d:.4s"><b>Условия:</b> императоры Лев и Александр выплатили дань «по 400 гривен на ладью» и по городам.</li>
+          <li class="r" style="--d:.5s"><b>Символ победы:</b> «И повесил Олег щит свой на вратах Царьграда, возвещая княжение».</li>
+        </ul>
+      </div>
+      <div>
+        <figure class="r" style="--d:.3s">
+          <div class="imgframe" style="height:300px"><img src="https://image.qwenlm.ai/public_source/f8c1b6f2-29e9-45cf-92f9-f81f39373618/1a9f2646b-3459-484d-b94c-ad80a090de696935.png" alt="Князь Олег у врат Царьграда"></div>
+          <figcaption>Князь Олег Вещий у стен Константинополя. Историческая живопись</figcaption>
+        </figure>
+        <figure class="r" style="--d:.45s;margin-top:16px">
+          <div class="imgframe" style="height:190px"><img src="https://image.qwenlm.ai/public_source/f8c1b6f2-29e9-45cf-92f9-f81f39373618/6a9f2646b-3459-484d-b94c-ad80a090de691972.png" alt="Олег прибивает щит"></div>
+          <figcaption>«И повесил Олег щит свой на вратах Царьграда»</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. ДОГОВОРЫ -->
+  <section class="slide">
+    <div class="inner grid two">
+      <div>
+        <div class="kicker r">Вопрос 2 · Юридический триумф</div>
+        <h2 class="r" style="--d:.1s">Договоры <span class="grad">907 и 911 годов</span></h2>
+        <ul class="facts">
+          <li class="r" style="--d:.2s"><b>907:</b> русские купцы получают <b>беспошлинную торговлю</b> в Константинополе, право жить у церкви св. Мамонта, «насыщение» едой и провизией за счёт империи.</li>
+          <li class="r" style="--d:.3s"><b>911:</b> первый полноценный <b>письменный межгосударственный договор</b>: уголовное и наследственное право, корабельщики, выдача преступников, военный союз.</li>
+          <li class="r" style="--d:.4s"><b>Значение:</b> оформленные отношения Руси и Византии означали <b>международное признание Руси</b> как субъекта права — «мира и любви» между державами.</li>
+        </ul>
+        <div class="quote r" style="--d:.5s;margin-top:18px">«Мы от рода Русского… посольство имеем к вам… дабы… заключить мир и любовь»
+          <span>— из преамбулы договора 911 г.</span></div>
+      </div>
+      <div class="r" style="--d:.35s">
+        <figure>
+          <div class="imgframe" style="height:300px"><img src="https://image.qwenlm.ai/public_source/f8c1b6f2-29e9-45cf-92f9-f81f39373618/5a9f2646b-3459-484d-b94c-ad80a090de696151.png" alt="Торговля Руси и Византии"></div>
+          <figcaption>Торговля и дань: сцена из книги о походах Вещего Олега</figcaption>
+        </figure>
+        <figure style="margin-top:16px">
+          <div class="imgframe" style="height:190px"><img src="https://image.qwenlm.ai/public_source/f8c1b6f2-29e9-45cf-92f9-f81f39373618/4a9f2646b-3459-484d-b94c-ad80a090de692474.png" alt="Карта племён Руси"></div>
+          <figcaption>Карта расселения восточных славян в IX в. — пространство, объединённое Олегом</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. ПОЧЕМУ УСПЕШНА -->
+  <section class="slide">
+    <div class="inner">
+      <div class="kicker r">Вопрос 2 · Ответ</div>
+      <h2 class="r" style="--d:.1s">Политика Олега успешна, потому что…</h2>
+      <div class="grid cards">
+        <div class="card r" style="--d:.2s"><h3>1 · Государство усилено</h3><p>Объединены Новгород и Киев, подчинены восточнославянские племена, юг освобождён от хазарской дани — внутри страны мир и «наряд».</p></div>
+        <div class="card r" style="--d:.3s"><h3>2 · Победа над сверхдержавой</h3><p>Без кровопролитного штурма повержена богатейшая империя мира — Византия, — которая предпочла <b>заплатить дань</b>, а не воевать.</p></div>
+        <div class="card r" style="--d:.4s"><h3>3 · Экономика и право</h3><p>Беспошлинная торговля и договор 911 г. дали Руси поток серебра, товаров и <b>международное признание</b>.</p></div>
+        <div class="card r" style="--d:.5s"><h3>4 · Долгий мир</h3><p>После Олега с Византией не воевали более <b>30 лет</b> (до похода Игоря 941 г.) — его политика заложила основу могущества Руси.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. ФИНАЛ -->
+  <section class="slide">
+    <div class="inner" style="text-align:center">
+      <div class="kicker r">Финал</div>
+      <h1 class="r" style="--d:.12s;margin-top:16px;font-size:clamp(30px,4.6vw,54px)">Летопись — <span class="grad">звёзды одной галактики</span></h1>
+      <p class="r" style="--d:.26s;max-width:720px;margin:20px auto 0">
+        Факты «Повести временных лет» — призвание варягов (862), объединение Киева и Новгорода (882), договоры с Византией (907, 911) —
+        учёные считают каркасом рождения Руси. А политика Олега Вещего превратила этот каркас в <b>признанную державу</b>.
+      </p>
+      <div class="chips r" style="--d:.4s;justify-content:center">
+        <span class="chip gold">✦ Спасибо за внимание</span>
+        <span class="chip">Источники: ПВЛ · history.ru · prlib.ru · ru.wikipedia.org</span>
+      </div>
+    </div>
+  </section>
 </div>
 
+<button class="nav-btn" id="prev" aria-label="Назад">‹</button>
+<button class="nav-btn" id="next" aria-label="Вперёд">›</button>
+<div class="dots" id="dots"></div>
+<div id="counter">01 / 10</div>
+<div class="hint">← → · пробел · свайп</div>
+
 <script>
-    // --- STAR GENERATOR ---
-    function createStars() {
-        const container = document.getElementById('stars-container');
-        const starCount = 250;
-        
-        for (let i = 0; i < starCount; i++) {
-            const star = document.createElement('div');
-            star.classList.add('star');
-            
-            // Random size between 1px and 3px
-            const size = Math.random() * 2.5 + 0.5;
-            star.style.width = `${size}px`;
-            star.style.height = `${size}px`;
-            
-            // Random position
-            star.style.left = `${Math.random() * 100}%`;
-            star.style.top = `${Math.random() * 100}%`;
-            
-            // Random animation duration and delay
-            const duration = Math.random() * 4 + 2;
-            const delay = Math.random() * 5;
-            star.style.animationDuration = `${duration}s`;
-            star.style.animationDelay = `${delay}s`;
-            
-            container.appendChild(star);
-        }
-    }
+/* ===== звёздное небо ===== */
+const cv=document.getElementById('stars'),cx=cv.getContext('2d');let W,H,st=[];
+function init(){W=cv.width=innerWidth;H=cv.height=innerHeight;
+  st=Array.from({length:220},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.4+.3,
+  p:Math.random()*Math.PI*2,s:.4+Math.random()*1.2,v:.02+Math.random()*.06}));}
+init();addEventListener('resize',init);
+(function loop(){cx.clearRect(0,0,W,H);
+  for(const a of st){a.p+=.015;a.y+=a.v;if(a.y>H)a.y=0;
+    const tw=.45+.55*Math.abs(Math.sin(a.p));
+    cx.beginPath();cx.arc(a.x,a.y,a.r,0,7);
+    cx.fillStyle=`rgba(${200+Math.random()*55|0},${210+Math.random()*45|0},255,${tw})`;cx.fill();}
+  requestAnimationFrame(loop)})();
 
-    // --- SLIDE NAVIGATION ---
-    function showSection(sectionId) {
-        // Hide all sections
-        document.querySelectorAll('.slide-section').forEach(section => {
-            section.classList.remove('active');
-        });
-        
-        // Deactivate all buttons
-        document.querySelectorAll('.nav-btn').forEach(btn => {
-            btn.classList.remove('active');
-        });
-        
-        // Show target section
-        document.getElementById(`section-${sectionId}`).classList.add('active');
-        
-        // Activate clicked button
-        document.querySelector(`.nav-btn.${sectionId}`).classList.add('active');
-        
-        // Scroll to top smoothly
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
+/* ===== падающие звёзды ===== */
+function meteor(){
+  const m=document.createElement('div');m.className='meteor';
+  m.style.top=Math.random()*45+'%';
+  m.style.left=(45+Math.random()*55)+'%';
+  m.style.setProperty('--t',(1.1+Math.random()*1.4)+'s');
+  document.body.appendChild(m);
+  m.addEventListener('animationend',()=>m.remove());
+  setTimeout(meteor,600+Math.random()*1500);
+}
+meteor();setTimeout(meteor,300);
 
-    // Initialize stars on load
-    window.onload = createStars;
+/* ===== навигация ===== */
+const slides=[...document.querySelectorAll('.slide')];
+const dots=document.getElementById('dots');
+let i=0;
+slides.forEach((_,k)=>{const d=document.createElement('button');d.className='dot'+(k?'':' on');
+  d.onclick=()=>go(k);dots.appendChild(d);});
+function go(n){
+  if(n<0||n>=slides.length)return;
+  slides[i].classList.remove('active');dots.children[i].classList.remove('on');
+  i=n;slides[i].classList.add('active');dots.children[i].classList.add('on');
+  document.getElementById('counter').textContent=String(i+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');
+  document.getElementById('bar').style.width=((i+1)/slides.length*100)+'%';
+}
+document.getElementById('prev').onclick=()=>go(i-1);
+document.getElementById('next').onclick=()=>go(i+1);
+addEventListener('keydown',e=>{
+  if(['ArrowRight','PageDown',' '].includes(e.key))go(i+1);
+  if(['ArrowLeft','PageUp'].includes(e.key))go(i-1);
+});
+let sx=0;addEventListener('touchstart',e=>sx=e.touches[0].clientX);
+addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>60)go(i+(d<0?1:-1));});
+let lock=0;addEventListener('wheel',e=>{if(Date.now()-lock<700||Math.abs(e.deltaY)<25)return;lock=Date.now();go(i+(e.deltaY>0?1:-1));});
+go(0);
 </script>
-
 </body>
 </html>
