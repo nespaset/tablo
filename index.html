@@ -2,420 +2,211 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>История Руси — космическая презентация</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Башкирские пословицы — Космос</title>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Manrope:wght@300;400;600;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#040412;
+  --bg:#050514;
   --gold:#f5c96a;
   --violet:#8b7bff;
   --cyan:#6ee7ff;
   --ink:#e9e9f7;
   --muted:#a9aac9;
-  --glass:rgba(255,255,255,.045);
-  --line:rgba(255,255,255,.10);
+  --glass:rgba(255,255,255,.06);
+  --line:rgba(255,255,255,.12);
 }
-*{margin:0;padding:0;box-sizing:border-box}
-html,body{height:100%}
-body{
-  background:var(--bg);
-  color:var(--ink);
-  font-family:'Manrope',sans-serif;
-  overflow:hidden;
-}
-/* ---------- космический фон ---------- */
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font-family:'Manrope',sans-serif}
+
+/* --- Фон --- */
 .nebula{position:fixed;inset:0;z-index:0;pointer-events:none;
   background:
-   radial-gradient(900px 600px at 12% 18%, rgba(139,123,255,.16), transparent 60%),
-   radial-gradient(800px 550px at 88% 12%, rgba(110,231,255,.10), transparent 60%),
-   radial-gradient(1000px 700px at 75% 85%, rgba(245,201,106,.08), transparent 60%),
-   radial-gradient(700px 500px at 20% 80%, rgba(255,105,180,.07), transparent 60%);
-}
+   radial-gradient(circle at 20% 20%, rgba(139,123,255,.15), transparent 50%),
+   radial-gradient(circle at 80% 80%, rgba(245,201,106,.1), transparent 50%);}
 #stars{position:fixed;inset:0;z-index:1;pointer-events:none}
 .meteor{
-  position:fixed;z-index:2;pointer-events:none;
-  width:170px;height:2px;border-radius:2px;
-  background:linear-gradient(90deg,rgba(255,255,255,0),#fff 75%,#fff);
-  transform:rotate(-34deg);
-  filter:drop-shadow(0 0 8px rgba(160,220,255,.9));
-  animation:fall var(--t,1.6s) cubic-bezier(.2,.6,.4,1) forwards;
-  opacity:0;
-}
-.meteor::after{content:"";position:absolute;right:-2px;top:-2px;width:6px;height:6px;border-radius:50%;
-  background:#fff;box-shadow:0 0 14px 4px rgba(170,225,255,.9)}
-@keyframes fall{
-  0%{opacity:0;transform:rotate(-34deg) translateX(40px)}
-  12%{opacity:1}
-  100%{opacity:0;transform:rotate(-34deg) translateX(-70vw)}
-}
-/* ---------- планета на обложке ---------- */
-.planet{position:fixed;right:-140px;bottom:-160px;width:420px;height:420px;border-radius:50%;z-index:1;pointer-events:none;
-  background:radial-gradient(circle at 32% 30%, #3a2f7c, #120b33 65%, #070518);
-  box-shadow:inset -30px -20px 80px rgba(0,0,0,.7), 0 0 90px rgba(139,123,255,.25);}
-.planet::before{content:"";position:absolute;left:-24%;top:52%;width:150%;height:60px;border-radius:50%;
-  border:2px solid rgba(245,201,106,.5);transform:rotate(-18deg);box-shadow:0 0 30px rgba(245,201,106,.25)}
-/* ---------- слайды ---------- */
-.deck{position:fixed;inset:0;z-index:5}
+  position:fixed;z-index:2;pointer-events:none;width:120px;height:2px;border-radius:2px;
+  background:linear-gradient(90deg,rgba(255,255,255,0),#fff 80%,#fff);
+  transform:rotate(-35deg);filter:drop-shadow(0 0 6px #aaddff);
+  animation:fall var(--t,1.2s) linear forwards;opacity:0;}
+@keyframes fall{0%{opacity:0;transform:rotate(-35deg) translateX(20px)} 10%{opacity:1} 100%{opacity:0;transform:rotate(-35deg) translateX(-60vw)}}
+
+/* --- Слайды --- */
+.deck{position:fixed;inset:0;z-index:5;display:flex;flex-direction:column}
 .slide{
-  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
-  padding:76px 7vw 96px;opacity:0;pointer-events:none;
-  transform:translateY(34px) scale(.985);
-  transition:opacity .7s ease, transform .7s ease;
+  position:absolute;inset:0;
+  display:flex;flex-direction:column;justify-content:center;align-items:center;
+  padding:80px 24px 100px; /* Отступы сверху/снизу для навигации */
+  opacity:0;pointer-events:none;transform:translateY(30px) scale(.96);
+  transition:all .6s cubic-bezier(.2,.8,.2,1);
+  overflow-y:auto; /* Скролл если контент не влезает */
 }
 .slide.active{opacity:1;pointer-events:auto;transform:none}
-.inner{width:100%;max-width:1180px}
-.r{opacity:0;transform:translateY(26px);transition:opacity .8s ease var(--d,0s), transform .8s ease var(--d,0s)}
-.slide.active .r{opacity:1;transform:none}
-/* ---------- типографика ---------- */
-.kicker{font-family:'Manrope';font-weight:800;font-size:13px;letter-spacing:.34em;text-transform:uppercase;color:var(--gold)}
-h1,h2{font-family:'Unbounded';line-height:1.12}
-h1{font-weight:800;font-size:clamp(34px,5.4vw,64px);letter-spacing:-.01em}
-h2{font-weight:600;font-size:clamp(24px,3.4vw,40px);margin:10px 0 22px}
-.grad{background:linear-gradient(92deg,#fff 5%,var(--gold) 45%,var(--cyan) 95%);-webkit-background-clip:text;background-clip:text;color:transparent}
-p,li{font-weight:300;font-size:clamp(15px,1.35vw,18px);color:var(--muted);line-height:1.65}
+
+.inner{width:100%;max-width:500px;text-align:center}
+
+/* --- Типографика --- */
+.kicker{font-family:'Manrope';font-weight:800;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
+h1,h2{font-family:'Unbounded';line-height:1.15;margin-bottom:16px}
+h1{font-weight:800;font-size:clamp(28px,7vw,42px)}
+h2{font-weight:600;font-size:clamp(22px,5vw,32px)}
+.grad{background:linear-gradient(90deg,#fff,var(--gold),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+p{font-weight:300;font-size:clamp(15px,4vw,17px);color:var(--muted);line-height:1.6;margin-bottom:16px}
 b,strong{color:var(--ink);font-weight:600}
-/* ---------- компоненты ---------- */
-.grid{display:grid;gap:22px}
-.two{grid-template-columns:1.1fr .9fr}
-.cards{grid-template-columns:1fr 1fr}
+
+/* --- Карточки --- */
 .card{
-  background:var(--glass);border:1px solid var(--line);border-radius:24px;padding:26px 28px;
-  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-  box-shadow:0 20px 60px rgba(0,0,0,.35);
+  background:var(--glass);border:1px solid var(--line);border-radius:20px;padding:24px 20px;
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  box-shadow:0 10px 40px rgba(0,0,0,.4);margin-top:10px;text-align:left;
 }
-.card h3{font-family:'Unbounded';font-weight:600;font-size:19px;margin-bottom:12px;color:#fff}
-.qnum{font-family:'Unbounded';font-weight:800;font-size:44px;color:transparent;
-  -webkit-text-stroke:1.5px var(--gold);margin-bottom:14px;display:block}
-ul.facts{list-style:none;display:grid;gap:12px}
-ul.facts li{padding-left:26px;position:relative}
-ul.facts li::before{content:"✦";position:absolute;left:0;top:0;color:var(--violet)}
-ul.facts li b{color:var(--gold)}
-.quote{border-left:3px solid var(--gold);padding:16px 22px;border-radius:0 18px 18px 0;
-  background:linear-gradient(90deg,rgba(245,201,106,.08),transparent);
-  font-weight:300;font-style:italic;font-size:clamp(16px,1.6vw,20px);color:#f3ead2}
-.quote span{display:block;margin-top:8px;font-style:normal;font-size:13px;font-weight:600;color:var(--gold);letter-spacing:.08em}
-figure{margin:0}
-.imgframe{border-radius:20px;overflow:hidden;border:1px solid var(--line);
-  box-shadow:0 24px 70px rgba(0,0,0,.5), 0 0 0 1px rgba(139,123,255,.15), 0 0 40px rgba(139,123,255,.12);
-  background:#0b0b1e}
-.imgframe img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .8s ease}
-.imgframe:hover img{transform:scale(1.05)}
-figcaption{margin-top:10px;font-size:12.5px;color:#7d7ea6;letter-spacing:.04em}
-/* таймлайн */
-.timeline{display:flex;gap:14px;margin-top:26px;position:relative}
-.timeline::before{content:"";position:absolute;left:2%;right:2%;top:9px;height:2px;
-  background:linear-gradient(90deg,var(--violet),var(--gold),var(--cyan))}
-.tl{flex:1;text-align:center;position:relative;padding-top:30px}
-.tl::before{content:"";position:absolute;top:3px;left:50%;transform:translateX(-50%);
-  width:14px;height:14px;border-radius:50%;background:var(--gold);box-shadow:0 0 16px var(--gold)}
-.tl .y{font-family:'Unbounded';font-weight:600;font-size:17px;color:#fff}
-.tl .e{font-size:13px;color:var(--muted);margin-top:6px;font-weight:300;line-height:1.45}
-/* чипы */
-.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
-.chip{font-size:12.5px;font-weight:600;letter-spacing:.06em;padding:8px 16px;border-radius:999px;
-  border:1px solid var(--line);background:var(--glass);color:var(--cyan)}
-.chip.gold{color:var(--gold);border-color:rgba(245,201,106,.35)}
-/* навигация */
-.nav-btn{position:fixed;top:50%;transform:translateY(-50%);z-index:9;width:52px;height:52px;border-radius:50%;
-  border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(10px);color:#fff;font-size:22px;cursor:pointer;
-  transition:.3s;display:flex;align-items:center;justify-content:center}
-.nav-btn:hover{background:rgba(139,123,255,.25);border-color:var(--violet);box-shadow:0 0 24px rgba(139,123,255,.4)}
-#prev{left:18px}#next{right:18px}
-.dots{position:fixed;bottom:26px;left:50%;transform:translateX(-50%);display:flex;gap:10px;z-index:9}
-.dot{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.18);cursor:pointer;transition:.3s;border:none}
-.dot.on{background:var(--gold);box-shadow:0 0 12px var(--gold);transform:scale(1.35)}
-#bar{position:fixed;top:0;left:0;height:3px;z-index:10;width:0;
-  background:linear-gradient(90deg,var(--violet),var(--gold),var(--cyan));box-shadow:0 0 14px rgba(245,201,106,.7);transition:width .5s ease}
-#counter{position:fixed;bottom:22px;right:26px;z-index:9;font-family:'Unbounded';font-size:12px;color:#666a95;letter-spacing:.15em}
-.hint{position:fixed;bottom:24px;left:26px;z-index:9;font-size:12px;color:#666a95;letter-spacing:.06em}
-@media(max-width:860px){
-  .two,.cards{grid-template-columns:1fr}
-  .timeline{flex-wrap:wrap}.tl::before{display:none}.timeline::before{display:none}
-  .slide{padding:64px 6vw 90px}
-}
+.card h3{font-family:'Unbounded';font-weight:600;font-size:18px;color:#fff;margin-bottom:8px}
+.quote-text{font-size:clamp(18px,4.5vw,22px);font-weight:600;color:var(--gold);margin-bottom:12px;line-height:1.4}
+.meaning{font-size:14px;color:var(--cyan);font-style:italic;border-left:2px solid var(--violet);padding-left:12px}
+
+/* --- Навигация --- */
+.nav-btn{
+  position:fixed;top:50%;transform:translateY(-50%);z-index:10;
+  width:44px;height:44px;border-radius:50%;border:1px solid var(--line);
+  background:rgba(20,20,40,.6);backdrop-filter:blur(8px);color:#fff;font-size:20px;
+  display:flex;align-items:center;justify-content:center;cursor:pointer;transition:.2s}
+.nav-btn:active{transform:translateY(-50%) scale(.9);background:var(--violet)}
+#prev{left:12px}#next{right:12px}
+
+.dots{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);display:flex;gap:8px;z-index:10}
+.dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.2);border:none;transition:.3s}
+.dot.on{background:var(--gold);transform:scale(1.4);box-shadow:0 0 10px var(--gold)}
+
+#bar{position:fixed;top:0;left:0;height:3px;z-index:11;width:0;background:linear-gradient(90deg,var(--violet),var(--gold));transition:width .4s}
+#counter{position:fixed;bottom:18px;right:20px;z-index:10;font-family:'Unbounded';font-size:10px;color:#555a80}
+
+/* Анимация появления элементов внутри слайда */
+.r{opacity:0;transform:translateY(20px);transition:all .7s ease var(--d,0s)}
+.slide.active .r{opacity:1;transform:none}
 </style>
 </head>
 <body>
+
 <div class="nebula"></div>
 <canvas id="stars"></canvas>
-<div class="planet"></div>
 <div id="bar"></div>
 
 <div class="deck">
 
   <!-- 1. ОБЛОЖКА -->
   <section class="slide active">
-    <div class="inner" style="text-align:center">
-      <div class="kicker r" style="--d:.05s">История · IX–X века · Эпоха становления Руси</div>
-      <h1 class="r" style="--d:.15s;margin-top:18px">Звёздный путь<br><span class="grad">Древней Руси</span></h1>
-      <p class="r" style="--d:.3s;max-width:640px;margin:22px auto 0;font-size:clamp(16px,1.6vw,20px)">
-        Два вопроса, на которые мы ответим: <b>какие факты летописи</b> учёные связывают
-        с образованием государства Русь — и <b>почему внешнюю политику князя Олега</b> считают успешной.
-      </p>
-      <div class="chips r" style="--d:.45s;justify-content:center">
-        <span class="chip gold">✦ «Повесть временных лет»</span>
-        <span class="chip">✦ 862 · Призвание варягов</span>
-        <span class="chip">✦ 882 · Объединение Руси</span>
-        <span class="chip gold">✦ 907 · Поход на Царьград</span>
+    <div class="inner">
+      <div class="kicker r" style="--d:.1s">Мудрость народа</div>
+      <h1 class="r" style="--d:.2s">Башкирские<br><span class="grad">пословицы</span></h1>
+      <p class="r" style="--d:.3s">Три золотых правила жизни в космическом оформлении.</p>
+      <div class="card r" style="--d:.4s;text-align:center;border-color:rgba(245,201,106,.3)">
+        <p style="margin:0;color:#fff;font-size:14px">Свайпайте влево или жмите стрелки ➡</p>
       </div>
     </div>
   </section>
 
-  <!-- 2. ДВА ВОПРОСА -->
+  <!-- 2. ПОСЛОВИЦА 1 -->
   <section class="slide">
     <div class="inner">
-      <div class="kicker r">Вопросы к обсуждению</div>
-      <h2 class="r" style="--d:.1s">Два вопроса — <span class="grad">две орбиты</span> одной темы</h2>
-      <div class="grid cards">
-        <div class="card r" style="--d:.2s">
-          <span class="qnum">01</span>
-          <h3>Факты летописи и рождение государства</h3>
-          <p>Какие известные из летописи факты учёные связывают с образованием государства <b>Русь</b>?</p>
-        </div>
-        <div class="card r" style="--d:.32s">
-          <span class="qnum">02</span>
-          <h3>Политика князя Олега</h3>
-          <p>Почему внешнюю политику князя <b>Олега Вещего</b> можно считать успешной?</p>
+      <div class="kicker r">Пословица №1</div>
+      <div class="card r" style="--d:.1s">
+        <div class="quote-text">«Аҡыллы булһаң — аҡ юлда булырһың»</div>
+        <p><b>Перевод:</b> «Если будешь разумным — будешь на белой (светлой/правильной) дороге».</p>
+        <div class="meaning">
+          <b>Смысл:</b> Ум и мудрость — главный компас в жизни. Разумный человек не свернёт с правильного пути и избежит бед.
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 3. ПОВЕСТЬ ВРЕМЕННЫХ ЛЕТ -->
-  <section class="slide">
-    <div class="inner grid two">
-      <div>
-        <div class="kicker r">Вопрос 1 · Источник</div>
-        <h2 class="r" style="--d:.1s">«Повесть временных лет» — <span class="grad">летопись звёздного масштаба</span></h2>
-        <ul class="facts">
-          <li class="r" style="--d:.2s"><b>Кто создал:</b> составлена около <b>1113 г.</b> monk-летописцем <b>Нестором</b> в Киево-Печерском монастыре.</li>
-          <li class="r" style="--d:.3s"><b>Что сохранила:</b> предания, дружинные песни, тексты договоров с Византией, византийские хронографы, устные сказания.</li>
-          <li class="r" style="--d:.4s"><b>Древнейшие списки:</b> <b>Радзивилловский</b> (XV в., с 600 миниатюрами) и <b>Лаврентьевский</b> (1377 г.).</li>
-          <li class="r" style="--d:.5s"><b>Зачем учёным:</b> именно летописные сюжеты — 862, 882, 907 гг. — служат отправной точкой для изучения рождения Руси.</li>
-        </ul>
-      </div>
-      <div class="r" style="--d:.35s">
-        <figure>
-          <div class="imgframe" style="height:380px"><img src="https://image.qwenlm.ai/public_source/f8c1b6f2-29e9-45cf-92f9-f81f39373618/3a9f2646b-3459-484d-b94c-ad80a090de697190.png" alt="Повесть временных лет"></div>
-          <figcaption>Страница «Повести временных лет» — Радзивилловский летописный свод</figcaption>
-        </figure>
-      </div>
-    </div>
-  </section>
-
-  <!-- 4. ЛЕТОПИСНЫЕ ФАКТЫ -->
-  <section class="slide">
-    <div class="inner grid two">
-      <div>
-        <div class="kicker r">Вопрос 1 · Факты</div>
-        <h2 class="r" style="--d:.1s">Что в летописи связывают <span class="grad">с образованием Руси</span></h2>
-        <ul class="facts">
-          <li class="r" style="--d:.2s"><b>862 — призвание варягов:</b> «Земля наша велика и обильна, а наряда в ней нет — да пойдёте к нам княжить и владеть нами». Начало династии <b>Рюрика</b>.</li>
-          <li class="r" style="--d:.28s"><b>882 — Олег соединяет Новгород и Киев:</b> «А Киев да будет мать городов русских» — два центра становятся одним государством.</li>
-          <li class="r" style="--d:.36s"><b>Происхождение имени:</b> «От тех варяг прозвася Руская земля» — летопись прямо связывает название Руси с варягами.</li>
-          <li class="r" style="--d:.44s"><b>Дань и «уставы»:</b> Олег подчиняет радимичей, вятичей, древлян и «пологает дань и уставы» — признаки государственного аппарата.</li>
-          <li class="r" style="--d:.52s"><b>Путь «из варяг в греки»</b> — водная ось, вокруг которой выстроено государство.</li>
-        </ul>
-      </div>
-      <div class="r" style="--d:.3s">
-        <figure>
-          <div class="imgframe" style="height:330px"><img src="https://image.qwenlm.ai/public_source/f8c1b6f2-29e9-45cf-92f9-f81f39373618/0a9f2646b-3459-484d-b94c-ad80a090de694489.png" alt="Богатыри Васнецов"></div>
-          <figcaption>В. М. Васнецов «Богатыри» — образ варяжских дружинников на службе у новых земель</figcaption>
-        </figure>
-        <div class="quote r" style="--d:.5s;margin-top:18px">«В лѣто 6370 [862]… изгнали варягов за море, и не дали им дани, и начали сами собой владеть…»
-          <span>— Повесть временных лет</span></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 5. ЧТО ГОВОРЯТ УЧЁНЫЕ -->
+  <!-- 3. ПОСЛОВИЦА 2 -->
   <section class="slide">
     <div class="inner">
-      <div class="kicker r">Вопрос 1 · Позиция науки</div>
-      <h2 class="r" style="--d:.1s">Как учёные <span class="grad">трактуют летопись</span></h2>
-      <div class="grid cards">
-        <div class="card r" style="--d:.2s">
-          <h3>⚔ Норманисты</h3>
-          <p>Г. Байер, Г. Миллер (XVIII в.): государство принесли варяги-скандинавы, летописное призвание — исторический факт. Позже А. Шахматов показал, что сказание о призвании — <b>поздняя вставка</b> в «Несторову летопись».</p>
-        </div>
-        <div class="card r" style="--d:.3s">
-          <h3>🛡 Антинорманисты и современная наука</h3>
-          <p>М. В. Ломоносов, а сегодня А. А. Горский: государственность — результат <b>внутреннего развития</b> славян; варягов звали как нейтральных арбитров, и они быстро растворились среди славян.</p>
-        </div>
-        <div class="card r" style="--d:.4s" style2>
-          <h3>⛏ Археология подтверждает</h3>
-          <p>Ладога и <b>Рюриково городище</b> под Новгородом, скандинавские находки, <b>Гнёздово</b> под Смоленском, клады арабских дирхемов — летописная «карта» Руси IX в. проверена раскопками.</p>
-        </div>
-        <div class="card r" style="--d:.5s">
-          <h3>🗺 Вывод</h3>
-          <p>Летописные факты 862 и 882 гг. учёные связывают с образованием Руси как с <b>синтезом</b>: местное развитие + варяжский управленческо-военный элемент + торговый путь «из варяг в греки».</p>
+      <div class="kicker r">Пословица №2</div>
+      <div class="card r" style="--d:.1s">
+        <div class="quote-text">«Тел тештән осһон, һүҙ йөрәктән сыҡһын»</div>
+        <p><b>Перевод:</b> «Пусть язык вылетает изо рта, а слово исходит из сердца».</p>
+        <div class="meaning">
+          <b>Смысл:</b> Не болтай попусту. Говори только то, что действительно чувствуешь и думаешь. Искренность важнее многословия.
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 6. ОЛЕГ: ТАЙМЛАЙН -->
+  <!-- 4. ПОСЛОВИЦА 3 -->
   <section class="slide">
     <div class="inner">
-      <div class="kicker r">Вопрос 2 · Князь Олег Вещий (879–912)</div>
-      <h2 class="r" style="--d:.1s">Орбита правления: <span class="grad">главные вехи</span></h2>
-      <div class="timeline">
-        <div class="tl r" style="--d:.2s"><div class="y">879</div><div class="e">Рюрик завещает Олега малолетнему Игорю</div></div>
-        <div class="tl r" style="--d:.28s"><div class="y">882</div><div class="e">Захват Киева, убийство Аскольда и Дира, объединение Руси</div></div>
-        <div class="tl r" style="--d:.36s"><div class="y">883</div><div class="e">Подчинение радимичей: «лёг на них дань лёгкую»</div></div>
-        <div class="tl r" style="--d:.44s"><div class="y">892</div><div class="e">Походы против венгров, подчинение вятичей и северян</div></div>
-        <div class="tl r" style="--d:.52s"><div class="y">907</div><div class="e">Поход на Константинополь: дань и привилегии</div></div>
-        <div class="tl r" style="--d:.6s"><div class="y">911</div><div class="e">Первый письменный договор Руси с Византией</div></div>
-      </div>
-      <div class="card r" style="--d:.7s;margin-top:26px">
-        <p><b>Итог внутренней консолидации:</b> Олег освободил полян, древлян и северян от дани Хазарскому каганату —
-        зависимые племена стали подданными единого государства с столицей в Киеве.</p>
+      <div class="kicker r">Пословица №3</div>
+      <div class="card r" style="--d:.1s">
+        <div class="quote-text">«Егет ерҙә үҫмәй, илдә үҫә»</div>
+        <p><b>Перевод:</b> «Джигит (настоящий мужчина/герой) растёт не на земле, а в народе».</p>
+        <div class="meaning">
+          <b>Смысл:</b> Личность формируется обществом. Настоящим человеком можно стать только среди людей, через общение, труд и уважение к своему народу.
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- 7. ПОХОД 907 ГОДА -->
-  <section class="slide">
-    <div class="inner grid two">
-      <div>
-        <div class="kicker r">Вопрос 2 · 907 год</div>
-        <h2 class="r" style="--d:.1s">Щит на вратах <span class="grad">Царьграда</span></h2>
-        <ul class="facts">
-          <li class="r" style="--d:.2s"><b>Масштаб:</b> по летописи — «две тысячи ладей», 80 000 воинов (цифры, вероятно, преувеличены, но флот и армия были велики).</li>
-          <li class="r" style="--d:.3s"><b>Хитрость:</b> греки отравили воду иfood; Олег повернул, а затем поставил корабли «на колёса» и с ветром подошёл к стенам — город запросил мира.</li>
-          <li class="r" style="--d:.4s"><b>Условия:</b> императоры Лев и Александр выплатили дань «по 400 гривен на ладью» и по городам.</li>
-          <li class="r" style="--d:.5s"><b>Символ победы:</b> «И повесил Олег щит свой на вратах Царьграда, возвещая княжение».</li>
-        </ul>
-      </div>
-      <div>
-        <figure class="r" style="--d:.3s">
-          <div class="imgframe" style="height:300px"><img src="https://image.qwenlm.ai/public_source/f8c1b6f2-29e9-45cf-92f9-f81f39373618/1a9f2646b-3459-484d-b94c-ad80a090de696935.png" alt="Князь Олег у врат Царьграда"></div>
-          <figcaption>Князь Олег Вещий у стен Константинополя. Историческая живопись</figcaption>
-        </figure>
-        <figure class="r" style="--d:.45s;margin-top:16px">
-          <div class="imgframe" style="height:190px"><img src="https://image.qwenlm.ai/public_source/f8c1b6f2-29e9-45cf-92f9-f81f39373618/6a9f2646b-3459-484d-b94c-ad80a090de691972.png" alt="Олег прибивает щит"></div>
-          <figcaption>«И повесил Олег щит свой на вратах Царьграда»</figcaption>
-        </figure>
-      </div>
-    </div>
-  </section>
-
-  <!-- 8. ДОГОВОРЫ -->
-  <section class="slide">
-    <div class="inner grid two">
-      <div>
-        <div class="kicker r">Вопрос 2 · Юридический триумф</div>
-        <h2 class="r" style="--d:.1s">Договоры <span class="grad">907 и 911 годов</span></h2>
-        <ul class="facts">
-          <li class="r" style="--d:.2s"><b>907:</b> русские купцы получают <b>беспошлинную торговлю</b> в Константинополе, право жить у церкви св. Мамонта, «насыщение» едой и провизией за счёт империи.</li>
-          <li class="r" style="--d:.3s"><b>911:</b> первый полноценный <b>письменный межгосударственный договор</b>: уголовное и наследственное право, корабельщики, выдача преступников, военный союз.</li>
-          <li class="r" style="--d:.4s"><b>Значение:</b> оформленные отношения Руси и Византии означали <b>международное признание Руси</b> как субъекта права — «мира и любви» между державами.</li>
-        </ul>
-        <div class="quote r" style="--d:.5s;margin-top:18px">«Мы от рода Русского… посольство имеем к вам… дабы… заключить мир и любовь»
-          <span>— из преамбулы договора 911 г.</span></div>
-      </div>
-      <div class="r" style="--d:.35s">
-        <figure>
-          <div class="imgframe" style="height:300px"><img src="https://image.qwenlm.ai/public_source/f8c1b6f2-29e9-45cf-92f9-f81f39373618/5a9f2646b-3459-484d-b94c-ad80a090de696151.png" alt="Торговля Руси и Византии"></div>
-          <figcaption>Торговля и дань: сцена из книги о походах Вещего Олега</figcaption>
-        </figure>
-        <figure style="margin-top:16px">
-          <div class="imgframe" style="height:190px"><img src="https://image.qwenlm.ai/public_source/f8c1b6f2-29e9-45cf-92f9-f81f39373618/4a9f2646b-3459-484d-b94c-ad80a090de692474.png" alt="Карта племён Руси"></div>
-          <figcaption>Карта расселения восточных славян в IX в. — пространство, объединённое Олегом</figcaption>
-        </figure>
-      </div>
-    </div>
-  </section>
-
-  <!-- 9. ПОЧЕМУ УСПЕШНА -->
+  <!-- 5. ФИНАЛ -->
   <section class="slide">
     <div class="inner">
-      <div class="kicker r">Вопрос 2 · Ответ</div>
-      <h2 class="r" style="--d:.1s">Политика Олега успешна, потому что…</h2>
-      <div class="grid cards">
-        <div class="card r" style="--d:.2s"><h3>1 · Государство усилено</h3><p>Объединены Новгород и Киев, подчинены восточнославянские племена, юг освобождён от хазарской дани — внутри страны мир и «наряд».</p></div>
-        <div class="card r" style="--d:.3s"><h3>2 · Победа над сверхдержавой</h3><p>Без кровопролитного штурма повержена богатейшая империя мира — Византия, — которая предпочла <b>заплатить дань</b>, а не воевать.</p></div>
-        <div class="card r" style="--d:.4s"><h3>3 · Экономика и право</h3><p>Беспошлинная торговля и договор 911 г. дали Руси поток серебра, товаров и <b>международное признание</b>.</p></div>
-        <div class="card r" style="--d:.5s"><h3>4 · Долгий мир</h3><p>После Олега с Византией не воевали более <b>30 лет</b> (до похода Игоря 941 г.) — его политика заложила основу могущества Руси.</p></div>
-      </div>
+      <div class="kicker r">Конец</div>
+      <h2 class="r" style="--d:.1s"><span class="grad">Рәхмәт!</span><br>(Спасибо!)</h2>
+      <p class="r" style="--d:.2s">Мудрость предков светит ярче любых звёзд.</p>
+      <button class="card r" style="--d:.3s;width:100%;text-align:center;cursor:pointer" onclick="go(0)">
+        <span style="color:var(--gold);font-weight:600">↺ Начать сначала</span>
+      </button>
     </div>
   </section>
 
-  <!-- 10. ФИНАЛ -->
-  <section class="slide">
-    <div class="inner" style="text-align:center">
-      <div class="kicker r">Финал</div>
-      <h1 class="r" style="--d:.12s;margin-top:16px;font-size:clamp(30px,4.6vw,54px)">Летопись — <span class="grad">звёзды одной галактики</span></h1>
-      <p class="r" style="--d:.26s;max-width:720px;margin:20px auto 0">
-        Факты «Повести временных лет» — призвание варягов (862), объединение Киева и Новгорода (882), договоры с Византией (907, 911) —
-        учёные считают каркасом рождения Руси. А политика Олега Вещего превратила этот каркас в <b>признанную державу</b>.
-      </p>
-      <div class="chips r" style="--d:.4s;justify-content:center">
-        <span class="chip gold">✦ Спасибо за внимание</span>
-        <span class="chip">Источники: ПВЛ · history.ru · prlib.ru · ru.wikipedia.org</span>
-      </div>
-    </div>
-  </section>
 </div>
 
-<button class="nav-btn" id="prev" aria-label="Назад">‹</button>
-<button class="nav-btn" id="next" aria-label="Вперёд">›</button>
+<button class="nav-btn" id="prev">‹</button>
+<button class="nav-btn" id="next">›</button>
 <div class="dots" id="dots"></div>
-<div id="counter">01 / 10</div>
-<div class="hint">← → · пробел · свайп</div>
+<div id="counter">01 / 05</div>
 
 <script>
-/* ===== звёздное небо ===== */
+/* Звёзды */
 const cv=document.getElementById('stars'),cx=cv.getContext('2d');let W,H,st=[];
-function init(){W=cv.width=innerWidth;H=cv.height=innerHeight;
-  st=Array.from({length:220},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.4+.3,
-  p:Math.random()*Math.PI*2,s:.4+Math.random()*1.2,v:.02+Math.random()*.06}));}
+function init(){W=cv.width=innerWidth;H=cv.height=innerHeight;st=Array.from({length:150},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.2+.2,p:Math.random()*6,s:.01+Math.random()*.03}));}
 init();addEventListener('resize',init);
-(function loop(){cx.clearRect(0,0,W,H);
-  for(const a of st){a.p+=.015;a.y+=a.v;if(a.y>H)a.y=0;
-    const tw=.45+.55*Math.abs(Math.sin(a.p));
-    cx.beginPath();cx.arc(a.x,a.y,a.r,0,7);
-    cx.fillStyle=`rgba(${200+Math.random()*55|0},${210+Math.random()*45|0},255,${tw})`;cx.fill();}
-  requestAnimationFrame(loop)})();
+(function loop(){cx.clearRect(0,0,W,H);for(const a of st){a.p+=a.s;a.y-=a.s;if(a.y<0)a.y=H;const b=.3+.7*Math.abs(Math.sin(a.p));cx.beginPath();cx.arc(a.x,a.y,a.r,0,7);cx.fillStyle=`rgba(200,220,255,${b})`;cx.fill()}requestAnimationFrame(loop)})();
 
-/* ===== падающие звёзды ===== */
-function meteor(){
-  const m=document.createElement('div');m.className='meteor';
-  m.style.top=Math.random()*45+'%';
-  m.style.left=(45+Math.random()*55)+'%';
-  m.style.setProperty('--t',(1.1+Math.random()*1.4)+'s');
-  document.body.appendChild(m);
-  m.addEventListener('animationend',()=>m.remove());
-  setTimeout(meteor,600+Math.random()*1500);
-}
-meteor();setTimeout(meteor,300);
+/* Метеоры */
+function meteor(){const m=document.createElement('div');m.className='meteor';m.style.top=Math.random()*50+'%';m.style.left=(50+Math.random()*50)+'%';m.style.setProperty('--t',(1+Math.random())+'s');document.body.appendChild(m);m.addEventListener('animationend',()=>m.remove());setTimeout(meteor,800+Math.random()*2000)}
+meteor();
 
-/* ===== навигация ===== */
+/* Слайдер */
 const slides=[...document.querySelectorAll('.slide')];
-const dots=document.getElementById('dots');
+const dotsC=document.getElementById('dots');
 let i=0;
-slides.forEach((_,k)=>{const d=document.createElement('button');d.className='dot'+(k?'':' on');
-  d.onclick=()=>go(k);dots.appendChild(d);});
+slides.forEach((_,k)=>{const d=document.createElement('button');d.className='dot'+(k?'':' on');d.onclick=()=>go(k);dotsC.appendChild(d)});
+
 function go(n){
-  if(n<0||n>=slides.length)return;
-  slides[i].classList.remove('active');dots.children[i].classList.remove('on');
-  i=n;slides[i].classList.add('active');dots.children[i].classList.add('on');
-  document.getElementById('counter').textContent=String(i+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');
+  if(n<0)n=slides.length-1;if(n>=slides.length)n=0;
+  slides[i].classList.remove('active');dotsC.children[i].classList.remove('on');
+  i=n;slides[i].classList.add('active');dotsC.children[i].classList.add('on');
+  document.getElementById('counter').textContent=`0${i+1} / 0${slides.length}`;
   document.getElementById('bar').style.width=((i+1)/slides.length*100)+'%';
 }
+
 document.getElementById('prev').onclick=()=>go(i-1);
 document.getElementById('next').onclick=()=>go(i+1);
-addEventListener('keydown',e=>{
-  if(['ArrowRight','PageDown',' '].includes(e.key))go(i+1);
-  if(['ArrowLeft','PageUp'].includes(e.key))go(i-1);
+
+/* Свайпы для телефона */
+let sx=0;
+document.addEventListener('touchstart',e=>sx=e.touches[0].clientX);
+document.addEventListener('touchend',e=>{
+  const diff=sx-e.changedTouches[0].clientX;
+  if(Math.abs(diff)>50) go(diff>0?i+1:i-1);
 });
-let sx=0;addEventListener('touchstart',e=>sx=e.touches[0].clientX);
-addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>60)go(i+(d<0?1:-1));});
-let lock=0;addEventListener('wheel',e=>{if(Date.now()-lock<700||Math.abs(e.deltaY)<25)return;lock=Date.now();go(i+(e.deltaY>0?1:-1));});
-go(0);
+
+/* Клавиатура */
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight')go(i+1);if(e.key==='ArrowLeft')go(i-1);
+});
 </script>
 </body>
 </html>
