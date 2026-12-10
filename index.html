@@ -3,159 +3,245 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Башкирские пословицы — Космос</title>
+<title>Teenage Life · Ex 3–4</title>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Manrope:wght@300;400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{
-  --bg:#050514;
-  --gold:#f5c96a;
-  --violet:#8b7bff;
-  --cyan:#6ee7ff;
-  --ink:#e9e9f7;
-  --muted:#a9aac9;
-  --glass:rgba(255,255,255,.06);
-  --line:rgba(255,255,255,.12);
-}
+:root{--bg:#050514;--gold:#f5c96a;--violet:#8b7bff;--cyan:#6ee7ff;--ink:#e9e9f7;--muted:#a9aac9;--glass:rgba(255,255,255,.06);--line:rgba(255,255,255,.12)}
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font-family:'Manrope',sans-serif}
 
-/* --- Фон --- */
+/* ЯЗЫК */
+body.lang-ru .en{display:none}
+body.lang-en .ru{display:none}
+#langToggle{position:fixed;top:14px;right:14px;z-index:20;display:flex;border:1px solid var(--line);
+  border-radius:999px;overflow:hidden;background:rgba(18,18,38,.75);backdrop-filter:blur(8px)}
+#langToggle button{border:none;background:transparent;color:#8a8db5;font-family:'Unbounded';
+  font-size:11px;padding:9px 15px;cursor:pointer;letter-spacing:.12em;transition:.25s}
+#langToggle button.on{background:linear-gradient(90deg,var(--violet),var(--gold));color:#0a0a1a;font-weight:600}
+
+/* ФОН */
 .nebula{position:fixed;inset:0;z-index:0;pointer-events:none;
-  background:
-   radial-gradient(circle at 20% 20%, rgba(139,123,255,.15), transparent 50%),
-   radial-gradient(circle at 80% 80%, rgba(245,201,106,.1), transparent 50%);}
+  background:radial-gradient(circle at 20% 20%,rgba(139,123,255,.15),transparent 50%),
+             radial-gradient(circle at 80% 80%,rgba(245,201,106,.1),transparent 50%)}
 #stars{position:fixed;inset:0;z-index:1;pointer-events:none}
-.meteor{
-  position:fixed;z-index:2;pointer-events:none;width:120px;height:2px;border-radius:2px;
-  background:linear-gradient(90deg,rgba(255,255,255,0),#fff 80%,#fff);
-  transform:rotate(-35deg);filter:drop-shadow(0 0 6px #aaddff);
-  animation:fall var(--t,1.2s) linear forwards;opacity:0;}
-@keyframes fall{0%{opacity:0;transform:rotate(-35deg) translateX(20px)} 10%{opacity:1} 100%{opacity:0;transform:rotate(-35deg) translateX(-60vw)}}
+.meteor{position:fixed;z-index:2;pointer-events:none;width:120px;height:2px;border-radius:2px;
+  background:linear-gradient(90deg,rgba(255,255,255,0),#fff 80%,#fff);transform:rotate(-35deg);
+  filter:drop-shadow(0 0 6px #aaddff);animation:fall var(--t,1.2s) linear forwards;opacity:0}
+@keyframes fall{0%{opacity:0;transform:rotate(-35deg) translateX(20px)}10%{opacity:1}100%{opacity:0;transform:rotate(-35deg) translateX(-60vw)}}
 
-/* --- Слайды --- */
-.deck{position:fixed;inset:0;z-index:5;display:flex;flex-direction:column}
-.slide{
-  position:absolute;inset:0;
-  display:flex;flex-direction:column;justify-content:center;align-items:center;
-  padding:80px 24px 100px; /* Отступы сверху/снизу для навигации */
-  opacity:0;pointer-events:none;transform:translateY(30px) scale(.96);
-  transition:all .6s cubic-bezier(.2,.8,.2,1);
-  overflow-y:auto; /* Скролл если контент не влезает */
-}
+/* СЛАЙДЫ */
+.deck{position:fixed;inset:0;z-index:5}
+.slide{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;
+  padding:74px 20px 96px;opacity:0;pointer-events:none;transform:translateY(30px) scale(.96);
+  transition:all .6s cubic-bezier(.2,.8,.2,1);overflow-y:auto}
 .slide.active{opacity:1;pointer-events:auto;transform:none}
-
 .inner{width:100%;max-width:500px;text-align:center}
 
-/* --- Типографика --- */
-.kicker{font-family:'Manrope';font-weight:800;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
-h1,h2{font-family:'Unbounded';line-height:1.15;margin-bottom:16px}
-h1{font-weight:800;font-size:clamp(28px,7vw,42px)}
-h2{font-weight:600;font-size:clamp(22px,5vw,32px)}
+/* ТИПОГРАФИКА */
+.kicker{font-weight:800;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
+h1,h2{font-family:'Unbounded';line-height:1.15;margin-bottom:14px}
+h1{font-weight:800;font-size:clamp(28px,7.5vw,42px)}
+h2{font-weight:600;font-size:clamp(20px,5vw,30px)}
 .grad{background:linear-gradient(90deg,#fff,var(--gold),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
-p{font-weight:300;font-size:clamp(15px,4vw,17px);color:var(--muted);line-height:1.6;margin-bottom:16px}
+p{font-weight:300;font-size:clamp(15px,4vw,17px);color:var(--muted);line-height:1.6;margin-bottom:14px}
 b,strong{color:var(--ink);font-weight:600}
 
-/* --- Карточки --- */
-.card{
-  background:var(--glass);border:1px solid var(--line);border-radius:20px;padding:24px 20px;
-  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
-  box-shadow:0 10px 40px rgba(0,0,0,.4);margin-top:10px;text-align:left;
-}
-.card h3{font-family:'Unbounded';font-weight:600;font-size:18px;color:#fff;margin-bottom:8px}
-.quote-text{font-size:clamp(18px,4.5vw,22px);font-weight:600;color:var(--gold);margin-bottom:12px;line-height:1.4}
-.meaning{font-size:14px;color:var(--cyan);font-style:italic;border-left:2px solid var(--violet);padding-left:12px}
+/* КАРТОЧКИ */
+.card{background:var(--glass);border:1px solid var(--line);border-radius:20px;padding:20px;
+  backdrop-filter:blur(12px);box-shadow:0 10px 40px rgba(0,0,0,.4);margin-top:10px;text-align:left}
+ul.notes{list-style:none;display:grid;gap:11px}
+ul.notes li{font-size:clamp(14px,3.8vw,16px);color:var(--muted);line-height:1.5;font-weight:300;
+  padding-left:30px;position:relative}
+ul.notes li b{color:var(--ink);font-weight:600}
+ul.notes li::before{content:attr(data-ico);position:absolute;left:0;top:0}
+.chip{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.08em;padding:7px 14px;
+  border-radius:999px;border:1px solid rgba(245,201,106,.35);color:var(--gold);background:var(--glass);margin-top:4px}
+.art{font-size:clamp(15px,4.1vw,17px);color:#f0e9d6;font-weight:300;line-height:1.7}
+.art b{color:var(--gold)}
 
-/* --- Навигация --- */
-.nav-btn{
-  position:fixed;top:50%;transform:translateY(-50%);z-index:10;
-  width:44px;height:44px;border-radius:50%;border:1px solid var(--line);
-  background:rgba(20,20,40,.6);backdrop-filter:blur(8px);color:#fff;font-size:20px;
+/* КАРТИНКИ */
+.imgframe{border-radius:16px;overflow:hidden;border:1px solid var(--line);margin:10px 0 6px;
+  box-shadow:0 10px 30px rgba(0,0,0,.5);background:#0b0b1e}
+.imgframe img{display:block;width:100%;height:200px;object-fit:cover}
+.figcap{font-size:11px;color:#666a95;text-align:center;letter-spacing:.04em;margin-bottom:8px}
+
+/* НАВИГАЦИЯ */
+.nav-btn{position:fixed;top:50%;transform:translateY(-50%);z-index:10;width:44px;height:44px;border-radius:50%;
+  border:1px solid var(--line);background:rgba(20,20,40,.6);backdrop-filter:blur(8px);color:#fff;font-size:20px;
   display:flex;align-items:center;justify-content:center;cursor:pointer;transition:.2s}
 .nav-btn:active{transform:translateY(-50%) scale(.9);background:var(--violet)}
 #prev{left:12px}#next{right:12px}
-
 .dots{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);display:flex;gap:8px;z-index:10}
 .dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.2);border:none;transition:.3s}
 .dot.on{background:var(--gold);transform:scale(1.4);box-shadow:0 0 10px var(--gold)}
-
 #bar{position:fixed;top:0;left:0;height:3px;z-index:11;width:0;background:linear-gradient(90deg,var(--violet),var(--gold));transition:width .4s}
 #counter{position:fixed;bottom:18px;right:20px;z-index:10;font-family:'Unbounded';font-size:10px;color:#555a80}
-
-/* Анимация появления элементов внутри слайда */
 .r{opacity:0;transform:translateY(20px);transition:all .7s ease var(--d,0s)}
 .slide.active .r{opacity:1;transform:none}
 </style>
 </head>
-<body>
+<body class="lang-ru">
 
 <div class="nebula"></div>
 <canvas id="stars"></canvas>
 <div id="bar"></div>
+
+<div id="langToggle">
+  <button id="bRu" class="on">RU</button>
+  <button id="bEn">EN</button>
+</div>
 
 <div class="deck">
 
   <!-- 1. ОБЛОЖКА -->
   <section class="slide active">
     <div class="inner">
-      <div class="kicker r" style="--d:.1s">Мудрость народа</div>
-      <h1 class="r" style="--d:.2s">Башкирские<br><span class="grad">пословицы</span></h1>
-      <p class="r" style="--d:.3s">Три золотых правила жизни в космическом оформлении.</p>
+      <div class="kicker r" style="--d:.1s">
+        <span class="ru">Английский язык · Юнит «Жизнь подростка»</span>
+        <span class="en">English · Unit “Teenage Life”</span></div>
+      <h1 class="r" style="--d:.2s">
+        <span class="ru">Жизнь<br><span class="grad">подростков</span></span>
+        <span class="en">Teenage<br><span class="grad">Life</span></span></h1>
+      <p class="r" style="--d:.3s">
+        <span class="ru">Задания 3 и 4: чем занимаются британские тинейджеры — и статья о жизни подростков в России (≈70 слов).</span>
+        <span class="en">Exercises 3 &amp; 4: what British teenagers do in their free time — and an article about teenagers' life in Russia (≈70 words).</span></p>
       <div class="card r" style="--d:.4s;text-align:center;border-color:rgba(245,201,106,.3)">
-        <p style="margin:0;color:#fff;font-size:14px">Свайпайте влево или жмите стрелки ➡</p>
+        <p style="margin:0;color:#fff;font-size:14px">
+          <span class="ru">Листай вправо ➡ · перевод сверху ⇄</span>
+          <span class="en">Swipe left ➡ · switch language on top ⇄</span></p>
       </div>
     </div>
   </section>
 
-  <!-- 2. ПОСЛОВИЦА 1 -->
+  <!-- 2. EX 3: ЗАМЕТКИ -->
   <section class="slide">
     <div class="inner">
-      <div class="kicker r">Пословица №1</div>
-      <div class="card r" style="--d:.1s">
-        <div class="quote-text">«Аҡыллы булһаң — аҡ юлда булырһың»</div>
-        <p><b>Перевод:</b> «Если будешь разумным — будешь на белой (светлой/правильной) дороге».</p>
-        <div class="meaning">
-          <b>Смысл:</b> Ум и мудрость — главный компас в жизни. Разумный человек не свернёт с правильного пути и избежит бед.
-        </div>
+      <div class="kicker r">
+        <span class="ru">Задание 3 · Speaking</span>
+        <span class="en">Exercise 3 · Speaking</span></div>
+      <h2 class="r" style="--d:.1s">
+        <span class="ru">Чем занимаются <span class="grad">британские тинейджеры?</span></span>
+        <span class="en">What do <span class="grad">British teens</span> do?</span></h2>
+      <div class="card r" style="--d:.2s">
+        <ul class="notes">
+          <li data-ico="📱"><span class="ru"><b>Соцсети и мессенджеры:</b> TikTok, Instagram, Snapchat, WhatsApp</span>
+            <span class="en"><b>Social media &amp; messaging:</b> TikTok, Instagram, Snapchat, WhatsApp</span></li>
+          <li data-ico="🎮"><span class="ru"><b>Видеоигры:</b> FIFA, Fortnite, Roblox — онлайн с друзьями</span>
+            <span class="en"><b>Video games:</b> FIFA, Fortnite, Roblox — online with friends</span></li>
+          <li data-ico="⚽"><span class="ru"><b>Спорт:</b> футбол, регби, спортзал, велосипед</span>
+            <span class="en"><b>Sports:</b> football, rugby, gym, cycling</span></li>
+          <li data-ico="🛍"><span class="ru"><b>Тусовки с друзьями:</b> кафе, парки, торговые центры, боулинг</span>
+            <span class="en"><b>Hanging out with friends:</b> cafés, parks, shopping centres, bowling</span></li>
+          <li data-ico="🎬"><span class="ru"><b>Музыка и стриминг:</b> YouTube, Netflix, подкасты, концерты</span>
+            <span class="en"><b>Music &amp; streaming:</b> YouTube, Netflix, podcasts, gigs</span></li>
+          <li data-ico="💼"><span class="ru"><b>Подработка</b> у старшеклассников: кафе, магазины</span>
+            <span class="en"><b>Part-time jobs</b> for older teens: cafés, shops</span></li>
+        </ul>
       </div>
+      <div class="imgframe r" style="--d:.35s">
+        <img src="https://image.qwenlm.ai/public_source/f8c1b6f2-29e9-45cf-92f9-f81f39373618/2338e4fab-cc8d-447a-b8c0-ce40b24625dd3168.png" alt="British teenagers in London">
+      </div>
+      <div class="figcap r" style="--d:.4s">
+        <span class="ru">Британские подростки гуляют по улице Лондона</span>
+        <span class="en">British teenagers walking in London</span></div>
     </div>
   </section>
 
-  <!-- 3. ПОСЛОВИЦА 2 -->
+  <!-- 3. EX 3: СРАВНЕНИЕ -->
   <section class="slide">
     <div class="inner">
-      <div class="kicker r">Пословица №2</div>
-      <div class="card r" style="--d:.1s">
-        <div class="quote-text">«Тел тештән осһон, һүҙ йөрәктән сыҡһын»</div>
-        <p><b>Перевод:</b> «Пусть язык вылетает изо рта, а слово исходит из сердца».</p>
-        <div class="meaning">
-          <b>Смысл:</b> Не болтай попусту. Говори только то, что действительно чувствуешь и думаешь. Искренность важнее многословия.
-        </div>
+      <div class="kicker r">
+        <span class="ru">Задание 3 · Tell the class</span>
+        <span class="en">Exercise 3 · Tell the class</span></div>
+      <h2 class="r" style="--d:.1s">
+        <span class="ru">Сходства и <span class="grad">различия</span></span>
+        <span class="en">Similar &amp; <span class="grad">different</span></span></h2>
+      <div class="card r" style="--d:.2s">
+        <h3 style="font-family:'Unbounded';font-size:15px;color:var(--cyan);margin-bottom:8px">
+          <span class="ru">✔ Как у нас</span><span class="en">✔ Same as us</span></h3>
+        <p style="margin:0;font-size:14px">
+          <span class="ru">Телефоны, игры, музыка, друзья, кино, соцсети — почти всё совпадает!</span>
+          <span class="en">Phones, games, music, friends, cinema, social media — almost everything is the same!</span></p>
       </div>
+      <div class="card r" style="--d:.3s">
+        <h3 style="font-family:'Unbounded';font-size:15px;color:var(--gold);margin-bottom:8px">
+          <span class="ru">✦ Отличия</span><span class="en">✦ Differences</span></h3>
+        <p style="margin:0 0 8px;font-size:14px">
+          <span class="ru">Британцы часто подрабатывают с 15–16 лет и ходят в пабы/кафе после школы.</span>
+          <span class="en">British teens often have part-time jobs from 15–16 and hang out in cafés after school.</span></p>
+        <p style="margin:0;font-size:14px">
+          <span class="ru">У нас больше кружков и секций, дольше домашка, и чаще гуляем в парках и ездим к бабушке.</span>
+          <span class="en">We have more after-school clubs, longer homework, and we often walk in parks or visit grandparents.</span></p>
+      </div>
+      <div class="imgframe r" style="--d:.4s">
+        <img src="https://image.qwenlm.ai/public_source/f8c1b6f2-29e9-45cf-92f9-f81f39373618/3338e4fab-cc8d-447a-b8c0-ce40b24625dd6053.png" alt="Teens using smartphones">
+      </div>
+      <div class="figcap r" style="--d:.45s">
+        <span class="ru">Смартфон — главный досуг подростков во всём мире</span>
+        <span class="en">The smartphone is teens' main leisure tool all over the world</span></div>
     </div>
   </section>
 
-  <!-- 4. ПОСЛОВИЦА 3 -->
+  <!-- 4. EX 4: ЗАДАНИЕ -->
   <section class="slide">
     <div class="inner">
-      <div class="kicker r">Пословица №3</div>
-      <div class="card r" style="--d:.1s">
-        <div class="quote-text">«Егет ерҙә үҫмәй, илдә үҫә»</div>
-        <p><b>Перевод:</b> «Джигит (настоящий мужчина/герой) растёт не на земле, а в народе».</p>
-        <div class="meaning">
-          <b>Смысл:</b> Личность формируется обществом. Настоящим человеком можно стать только среди людей, через общение, труд и уважение к своему народу.
-        </div>
+      <div class="kicker r">
+        <span class="ru">Задание 4 · Project (ICT)</span>
+        <span class="en">Exercise 4 · Project (ICT)</span></div>
+      <h2 class="r" style="--d:.1s">
+        <span class="ru">Статья для <span class="grad">журнала</span></span>
+        <span class="en">An article for a <span class="grad">magazine</span></span></h2>
+      <div class="card r" style="--d:.2s">
+        <p>
+          <span class="ru"><b>Тема:</b> «Какая жизнь у подростков в России?» Собрать информацию в интернете и написать короткую статью для английского подросткового журнала — <b>около 70 слов</b>, с картинками.</span>
+          <span class="en"><b>Topic:</b> “What is life like for teenagers in Russia?” Collect information on the Internet and write a short article for an English teenage magazine — <b>about 70 words</b>. Use pictures.</span></p>
+        <span class="chip"><span class="ru">≈70 слов 📝</span><span class="en">≈70 words 📝</span></span>
+        <span class="chip"><span class="ru">+ картинки 🖼</span><span class="en">+ pictures 🖼</span></span>
       </div>
+      <div class="imgframe r" style="--d:.35s">
+        <img src="https://image.qwenlm.ai/public_source/f8c1b6f2-29e9-45cf-92f9-f81f39373618/0338e4fab-cc8d-447a-b8c0-ce40b24625dd4681.png" alt="Russian classroom">
+      </div>
+      <div class="figcap r" style="--d:.4s">
+        <span class="ru">Российская школа — утро начинается с уроков</span>
+        <span class="en">A Russian school — the morning starts with lessons</span></div>
     </div>
   </section>
 
-  <!-- 5. ФИНАЛ -->
+  <!-- 5. EX 4: СТАТЬЯ -->
   <section class="slide">
     <div class="inner">
-      <div class="kicker r">Конец</div>
-      <h2 class="r" style="--d:.1s"><span class="grad">Рәхмәт!</span><br>(Спасибо!)</h2>
-      <p class="r" style="--d:.2s">Мудрость предков светит ярче любых звёзд.</p>
-      <button class="card r" style="--d:.3s;width:100%;text-align:center;cursor:pointer" onclick="go(0)">
-        <span style="color:var(--gold);font-weight:600">↺ Начать сначала</span>
+      <div class="kicker r">
+        <span class="ru">Задание 4 · Моя статья</span>
+        <span class="en">Exercise 4 · My article</span></div>
+      <h2 class="r" style="--d:.1s">
+        <span class="ru">Подростки <span class="grad">в России</span></span>
+        <span class="en">Teenagers <span class="grad">in Russia</span></span></h2>
+      <div class="card r" style="--d:.2s">
+        <p class="art" style="margin:0">
+          <span class="ru">Жизнь подростков в России насыщенная, но интересная. Школа начинается в 8:30 утра и заканчивается около двух дня. После уроков мы делаем домашку, встречаемся с друзьями или ходим в спортивные секции. По вечерам российские тинейджеры общаются в сети, играют в видеоигры и смотрят видео. В выходные мы ходим по магазинам, катаемся на скейте или посещаем музеи. Как и британские подростки, мы обожаем соцсети, музыку и тусовки с друзьями.</span>
+          <span class="en">Life for teenagers in Russia is busy but exciting. School starts at 8:30 a.m. and finishes around 2 p.m. After lessons we do homework, meet friends or go to sports clubs. In the evenings, Russian teens chat online, play video games and watch videos. On weekends, we go shopping, skateboarding or visit museums. Like British teenagers, we love social media, music and hanging out with friends.</span></p>
+      </div>
+      <div class="imgframe r" style="--d:.35s">
+        <img src="https://image.qwenlm.ai/public_source/f8c1b6f2-29e9-45cf-92f9-f81f39373618/4338e4fab-cc8d-447a-b8c0-ce40b24625dd5596.png" alt="Teens playing football in a park">
+      </div>
+      <div class="figcap r" style="--d:.4s">
+        <span class="ru">Футбол в парке — популярный досуг и у нас, и в Британии</span>
+        <span class="en">Football in the park — popular leisure both here and in Britain</span></div>
+    </div>
+  </section>
+
+  <!-- 6. ФИНАЛ -->
+  <section class="slide">
+    <div class="inner">
+      <div class="kicker r"><span class="ru">Финал</span><span class="en">The end</span></div>
+      <h2 class="r" style="--d:.1s">
+        <span class="ru">Удачи на <span class="grad">уроке!</span></span>
+        <span class="en">Good luck in <span class="grad">class!</span></span></h2>
+      <p class="r" style="--d:.2s">
+        <span class="ru">Расскажи классу своими словами и покажи картинки ✦ Не забудь про кнопку RU/EN!</span>
+        <span class="en">Tell the class in your own words and show the pictures ✦ Don't forget the RU/EN button!</span></p>
+      <button class="card r" style="--d:.3s;width:100%;text-align:center;cursor:pointer;border:1px solid rgba(245,201,106,.3)" onclick="go(0)">
+        <span style="color:var(--gold);font-weight:600">↺ <span class="ru">В начало</span><span class="en">Restart</span></span>
       </button>
     </div>
   </section>
@@ -165,25 +251,40 @@ b,strong{color:var(--ink);font-weight:600}
 <button class="nav-btn" id="prev">‹</button>
 <button class="nav-btn" id="next">›</button>
 <div class="dots" id="dots"></div>
-<div id="counter">01 / 05</div>
+<div id="counter">01 / 06</div>
 
 <script>
-/* Звёзды */
-const cv=document.getElementById('stars'),cx=cv.getContext('2d');let W,H,st=[];
-function init(){W=cv.width=innerWidth;H=cv.height=innerHeight;st=Array.from({length:150},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.2+.2,p:Math.random()*6,s:.01+Math.random()*.03}));}
-init();addEventListener('resize',init);
-(function loop(){cx.clearRect(0,0,W,H);for(const a of st){a.p+=a.s;a.y-=a.s;if(a.y<0)a.y=H;const b=.3+.7*Math.abs(Math.sin(a.p));cx.beginPath();cx.arc(a.x,a.y,a.r,0,7);cx.fillStyle=`rgba(200,220,255,${b})`;cx.fill()}requestAnimationFrame(loop)})();
+/* ===== язык ===== */
+const bRu=document.getElementById('bRu'),bEn=document.getElementById('bEn');
+function setLang(l){
+  document.body.classList.toggle('lang-ru',l==='ru');
+  document.body.classList.toggle('lang-en',l==='en');
+  bRu.classList.toggle('on',l==='ru');bEn.classList.toggle('on',l==='en');
+}
+bRu.onclick=()=>setLang('ru');bEn.onclick=()=>setLang('en');
 
-/* Метеоры */
-function meteor(){const m=document.createElement('div');m.className='meteor';m.style.top=Math.random()*50+'%';m.style.left=(50+Math.random()*50)+'%';m.style.setProperty('--t',(1+Math.random())+'s');document.body.appendChild(m);m.addEventListener('animationend',()=>m.remove());setTimeout(meteor,800+Math.random()*2000)}
+/* ===== звёзды ===== */
+const cv=document.getElementById('stars'),cx=cv.getContext('2d');let W,H,st=[];
+function init(){W=cv.width=innerWidth;H=cv.height=innerHeight;
+  st=Array.from({length:150},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.2+.2,p:Math.random()*6,s:.01+Math.random()*.03}));}
+init();addEventListener('resize',init);
+(function loop(){cx.clearRect(0,0,W,H);
+  for(const a of st){a.p+=a.s;a.y-=a.s;if(a.y<0)a.y=H;
+    const b=.3+.7*Math.abs(Math.sin(a.p));
+    cx.beginPath();cx.arc(a.x,a.y,a.r,0,7);cx.fillStyle=`rgba(200,220,255,${b})`;cx.fill()}
+  requestAnimationFrame(loop)})();
+
+/* ===== метеоры ===== */
+function meteor(){const m=document.createElement('div');m.className='meteor';
+  m.style.top=Math.random()*50+'%';m.style.left=(50+Math.random()*50)+'%';
+  m.style.setProperty('--t',(1+Math.random())+'s');document.body.appendChild(m);
+  m.addEventListener('animationend',()=>m.remove());
+  setTimeout(meteor,800+Math.random()*2000)}
 meteor();
 
-/* Слайдер */
-const slides=[...document.querySelectorAll('.slide')];
-const dotsC=document.getElementById('dots');
-let i=0;
+/* ===== слайдер ===== */
+const slides=[...document.querySelectorAll('.slide')],dotsC=document.getElementById('dots');let i=0;
 slides.forEach((_,k)=>{const d=document.createElement('button');d.className='dot'+(k?'':' on');d.onclick=()=>go(k);dotsC.appendChild(d)});
-
 function go(n){
   if(n<0)n=slides.length-1;if(n>=slides.length)n=0;
   slides[i].classList.remove('active');dotsC.children[i].classList.remove('on');
@@ -191,22 +292,12 @@ function go(n){
   document.getElementById('counter').textContent=`0${i+1} / 0${slides.length}`;
   document.getElementById('bar').style.width=((i+1)/slides.length*100)+'%';
 }
-
 document.getElementById('prev').onclick=()=>go(i-1);
 document.getElementById('next').onclick=()=>go(i+1);
-
-/* Свайпы для телефона */
 let sx=0;
 document.addEventListener('touchstart',e=>sx=e.touches[0].clientX);
-document.addEventListener('touchend',e=>{
-  const diff=sx-e.changedTouches[0].clientX;
-  if(Math.abs(diff)>50) go(diff>0?i+1:i-1);
-});
-
-/* Клавиатура */
-document.addEventListener('keydown',e=>{
-  if(e.key==='ArrowRight')go(i+1);if(e.key==='ArrowLeft')go(i-1);
-});
+document.addEventListener('touchend',e=>{const d=sx-e.changedTouches[0].clientX;if(Math.abs(d)>50)go(d>0?i+1:i-1)});
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(i+1);if(e.key==='ArrowLeft')go(i-1)});
 </script>
 </body>
 </html>
