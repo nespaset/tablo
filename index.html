@@ -10,15 +10,6 @@
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font-family:'Manrope',sans-serif}
 
-/* ЯЗЫК */
-body.lang-ru .en{display:none}
-body.lang-en .ru{display:none}
-#langToggle{position:fixed;top:14px;right:14px;z-index:20;display:flex;border:1px solid var(--line);
-  border-radius:999px;overflow:hidden;background:rgba(18,18,38,.75);backdrop-filter:blur(8px)}
-#langToggle button{border:none;background:transparent;color:#8a8db5;font-family:'Unbounded';
-  font-size:11px;padding:9px 15px;cursor:pointer;letter-spacing:.12em;transition:.25s}
-#langToggle button.on{background:linear-gradient(90deg,var(--violet),var(--gold));color:#0a0a1a;font-weight:600}
-
 /* ФОН */
 .nebula{position:fixed;inset:0;z-index:0;pointer-events:none;
   background:radial-gradient(circle at 20% 20%,rgba(139,123,255,.15),transparent 50%),
@@ -32,7 +23,7 @@ body.lang-en .ru{display:none}
 /* СЛАЙДЫ */
 .deck{position:fixed;inset:0;z-index:5}
 .slide{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;
-  padding:74px 20px 96px;opacity:0;pointer-events:none;transform:translateY(30px) scale(.96);
+  padding:70px 20px 92px;opacity:0;pointer-events:none;transform:translateY(30px) scale(.96);
   transition:all .6s cubic-bezier(.2,.8,.2,1);overflow-y:auto}
 .slide.active{opacity:1;pointer-events:auto;transform:none}
 .inner{width:100%;max-width:500px;text-align:center}
@@ -50,15 +41,17 @@ b,strong{color:var(--ink);font-weight:600}
 .card{background:var(--glass);border:1px solid var(--line);border-radius:20px;padding:20px;
   backdrop-filter:blur(12px);box-shadow:0 10px 40px rgba(0,0,0,.4);margin-top:10px;text-align:left}
 ul.notes{list-style:none;display:grid;gap:11px}
-ul.notes li{font-size:clamp(14px,3.8vw,16px);color:var(--muted);line-height:1.5;font-weight:300;
-  padding-left:30px;position:relative}
+ul.notes li{font-size:clamp(14px,3.8vw,16px);color:var(--muted);line-height:1.5;font-weight:300;padding-left:30px;position:relative}
 ul.notes li b{color:var(--ink);font-weight:600}
 ul.notes li::before{content:attr(data-ico);position:absolute;left:0;top:0}
+.quote{border-left:3px solid var(--gold);padding:12px 16px;border-radius:0 14px 14px 0;
+  background:linear-gradient(90deg,rgba(245,201,106,.08),transparent);font-style:italic;color:#f3ead2;font-size:14px;margin-top:12px}
+.quote span{display:block;font-style:normal;font-size:12px;font-weight:600;color:var(--gold);margin-top:6px}
 
 /* КАРТИНКИ */
-.imgframe{border-radius:16px;overflow:hidden;border:1px solid var(--line);margin:10px 0 6px;
+.imgframe{border-radius:16px;overflow:hidden;border:1px solid var(--line);margin:10px 0 4px;
   box-shadow:0 10px 30px rgba(0,0,0,.5);background:#0b0b1e}
-.imgframe img{display:block;width:100%;height:200px;object-fit:cover}
+.imgframe img{display:block;width:100%;height:210px;object-fit:cover}
 .figcap{font-size:11px;color:#666a95;text-align:center;letter-spacing:.04em;margin-bottom:8px}
 
 /* НАВИГАЦИЯ */
@@ -76,140 +69,89 @@ ul.notes li::before{content:attr(data-ico);position:absolute;left:0;top:0}
 .slide.active .r{opacity:1;transform:none}
 </style>
 </head>
-<body class="lang-ru">
+<body>
 
 <div class="nebula"></div>
 <canvas id="stars"></canvas>
 <div id="bar"></div>
-
-<div id="langToggle">
-  <button id="bRu" class="on">RU</button>
-  <button id="bEn">EN</button>
-</div>
 
 <div class="deck">
 
   <!-- 1. ОБЛОЖКА -->
   <section class="slide active">
     <div class="inner">
-      <div class="kicker r" style="--d:.1s">
-        <span class="ru">История Древней Руси · X век</span>
-        <span class="en">History of Ancient Rus' · 10th century</span></div>
-      <h1 class="r" style="--d:.2s">
-        <span class="ru">Ольга и<br><span class="grad">Святослав</span></span>
-        <span class="en">Olga and<br><span class="grad">Svyatoslav</span></span></h1>
-      <p class="r" style="--d:.3s">
-        <span class="ru">Три вопроса: реформы княгини Ольги, цели Святослава на Дунае и как они изменились.</span>
-        <span class="en">Three questions: Princess Olga's reforms, Svyatoslav's goals on the Danube, and how they changed.</span></p>
-      <div class="card r" style="--d:.4s;text-align:center;border-color:rgba(245,201,106,.3)">
-        <p style="margin:0;color:#fff;font-size:14px">
-          <span class="ru">Листай вправо ➡ · перевод сверху ⇄</span>
-          <span class="en">Swipe left ➡ · switch language on top ⇄</span></p>
+      <div class="kicker r" style="--d:.1s">История Древней Руси · X век</div>
+      <h1 class="r" style="--d:.2s">Ольга и<br><span class="grad">Святослав</span></h1>
+      <p class="r" style="--d:.3s">Три вопроса: преобразования княгини Ольги, цели Святослава на Дунае и как они изменились в ходе похода.</p>
+      <div class="imgframe r" style="--d:.35s">
+        <img src="https://image.qwenlm.ai/public_source/f8c1b6f2-29e9-45cf-92f9-f81f39373618/2270420af-3fec-4bb6-b643-9a577b78d8e73458.png" alt="Княгиня Ольга" onerror="this.onerror=null;this.src='https://image.qwenlm.ai/public_source/f8c1b6f2-29e9-45cf-92f9-f81f39373618/4270420af-3fec-4bb6-b643-9a577b78d8e72003.png'">
+      </div>
+      <div class="figcap r" style="--d:.4s">Образ святой равноапостольной княгини Ольги</div>
+      <div class="card r" style="--d:.45s;text-align:center;border-color:rgba(245,201,106,.3)">
+        <p style="margin:0;color:#fff;font-size:14px">Листай вправо ➡</p>
       </div>
     </div>
   </section>
 
-  <!-- 2. ВОПРОС 1: РЕФОРМЫ ОЛЬГИ -->
+  <!-- 2. ВОПРОС 1 -->
   <section class="slide">
     <div class="inner">
-      <div class="kicker r">
-        <span class="ru">Вопрос 1 · Реформы</span>
-        <span class="en">Question 1 · Reforms</span></div>
-      <h2 class="r" style="--d:.1s">
-        <span class="ru">Преобразования <span class="grad">княгини Ольги</span></span>
-        <span class="en">Reforms of <span class="grad">Princess Olga</span></span></h2>
+      <div class="kicker r">Вопрос 1</div>
+      <h2 class="r" style="--d:.1s">Преобразования <span class="grad">княгини Ольги</span></h2>
       <div class="imgframe r" style="--d:.15s">
-        <img src="https://image.qwenlm.ai/public_source/f8c1b6f2-29e9-45cf-92f9-f81f39373618/5338e4fab-cc8d-447a-b8c0-ce40b24625dd7821.png" alt="Princess Olga in Kiev">
+        <img src="https://image.qwenlm.ai/public_source/f8c1b6f2-29e9-45cf-92f9-f81f39373618/2270420af-3fec-4bb6-b643-9a577b78d8e75966.png" alt="Миниатюра Радзивилловской летописи: княгиня Ольга" onerror="this.onerror=null;this.src='https://image.qwenlm.ai/public_source/f8c1b6f2-29e9-45cf-92f9-f81f39373618/4270420af-3fec-4bb6-b643-9a577b78d8e72003.png'">
       </div>
-      <div class="figcap r" style="--d:.2s">
-        <span class="ru">Княгиня Ольга устанавливает уроки и погосты в Киеве</span>
-        <span class="en">Princess Olga establishes urki and pogosty in Kiev</span></div>
+      <div class="figcap r" style="--d:.2s">Миниатюра из Радзивилловской летописи (конец XV в.)</div>
       <div class="card r" style="--d:.25s">
         <ul class="notes">
-          <li data-ico="📜"><span class="ru"><b>Уроки:</b> фиксированный размер дани с каждого племени — вместо произвола сборщиков.</span>
-            <span class="en"><b>Uroki:</b> fixed tribute size from each tribe — instead of collectors' arbitrariness.</span></li>
-          <li data-ico="🏛"><span class="ru"><b>Погосты:</b> места сбора дани с административными центрами — основа местного управления.</span>
-            <span class="en"><b>Pogosty:</b> tribute collection points with administrative centres — foundation of local governance.</span></li>
-          <li data-ico="⚖️"><span class="ru"><b>Централизация:</b> дань шла напрямую в Киев, а не оседала у дружинников.</span>
-            <span class="en"><b>Centralisation:</b> tribute went directly to Kiev, not to druzhina members.</span></li>
-          <li data-ico="✝️"><span class="ru"><b>Принятие христианства (957):</b> первый шаг к духовному объединению Руси.</span>
-            <span class="en"><b>Adoption of Christianity (957):</b> first step towards spiritual unification of Rus'.</span></li>
+          <li data-ico="📜"><b>Уроки</b> — твёрдо установленный размер дани. Хватит произвола: сколько надо, столько и берут, без грабежа.</li>
+          <li data-ico="🏛"><b>Погосты</b> — особые места для сбора дани, вокруг которых выросли города и центры управления.</li>
+          <li data-ico="⚖️"><b>«Уставы и уроки»</b> — первые письменные правила сбора дани и управления землями.</li>
+          <li data-ico="✝️"><b>Крещение (957)</b> — первая из правителей Руси приняла христианство, готовя будущий выбор князя Владимира.</li>
         </ul>
+        <div class="quote">«И поставила уроки и уставы, и погосты установила, и дань взять…»<span>— Повесть временных лет</span></div>
       </div>
     </div>
   </section>
 
-  <!-- 3. ВОПРОС 2: ЦЕЛИ СВЯТОСЛАВА -->
+  <!-- 3. ВОПРОС 2 -->
   <section class="slide">
     <div class="inner">
-      <div class="kicker r">
-        <span class="ru">Вопрос 2 · Начало похода</span>
-        <span class="en">Question 2 · Start of campaign</span></div>
-      <h2 class="r" style="--d:.1s">
-        <span class="ru">Цели Святослава <span class="grad">на Дунае</span></span>
-        <span class="en">Svyatoslav's goals <span class="grad">on the Danube</span></span></h2>
+      <div class="kicker r">Вопрос 2</div>
+      <h2 class="r" style="--d:.1s">Цели Святослава <span class="grad">в начале похода</span></h2>
       <div class="imgframe r" style="--d:.15s">
-        <img src="https://image.qwenlm.ai/public_source/f8c1b6f2-29e9-45cf-92f9-f81f39373618/6338e4fab-cc8d-447a-b8c0-ce40b24625dd2947.png" alt="Svyatoslav on the Danube">
+        <img src="https://image.qwenlm.ai/public_source/f8c1b6f2-29e9-45cf-92f9-f81f39373618/0270420af-3fec-4bb6-b643-9a577b78d8e74574.png" alt="Святослав на Дунае" onerror="this.onerror=null;this.src='https://image.qwenlm.ai/public_source/f8c1b6f2-29e9-45cf-92f9-f81f39373618/4270420af-3fec-4bb6-b643-9a577b78d8e79727.png'">
       </div>
-      <div class="figcap r" style="--d:.2s">
-        <span class="ru">Святослав Игоревич принимает дары от византийцев на Дунае</span>
-        <span class="en">Svyatoslav Igorevich receives gifts from Byzantines on the Danube</span></div>
+      <div class="figcap r" style="--d:.2s">Князь Святослав и болгары на дунайском берегу</div>
       <div class="card r" style="--d:.25s">
         <ul class="notes">
-          <li data-ico="💰"><span class="ru"><b>Получить золото Византии:</b> император Никифор II предложил 1500 фунтов золота за помощь против Болгарии.</span>
-            <span class="en"><b>Get Byzantine gold:</b> Emperor Nikephoros II offered 1,500 pounds of gold for help against Bulgaria.</span></li>
-          <li data-ico="⚔️"><span class="ru"><b>Разгромить Болгарию:</b> выполнить союзнические обязательства перед Константинополем.</span>
-            <span class="en"><b>Defeat Bulgaria:</b> fulfil alliance obligations to Constantinople.</span></li>
-          <li data-ico="🗺"><span class="ru"><b>Контроль над торговым путём:</b> выход к Дунаю открывал доступ к балканским рынкам.</span>
-            <span class="en"><b>Control trade route:</b> access to the Danube opened Balkan markets.</span></li>
+          <li data-ico="💰"><b>Золото и союз с Византией.</b> Император Никифор II купил помощь Руси против Болгарского царства.</li>
+          <li data-ico="⚔️"><b>Разгромить Болгарию</b> — weaken конкурента на Дунае и показать силу Руси.</li>
+          <li data-ico="🗺"><b>Открыть путь к Дунаю</b> — контроль над богатой землёй и торговыми дорогами на Балканах.</li>
         </ul>
+        <p style="margin:14px 0 0">То есть сначала это был <b>союзный поход «за деньги»</b> — наказать болгар и уйти богатым.</p>
       </div>
     </div>
   </section>
 
-  <!-- 4. ВОПРОС 3: ИЗМЕНЕНИЕ ЦЕЛЕЙ -->
+  <!-- 4. ВОПРОС 3 -->
   <section class="slide">
     <div class="inner">
-      <div class="kicker r">
-        <span class="ru">Вопрос 3 · Перемена планов</span>
-        <span class="en">Question 3 · Change of plans</span></div>
-      <h2 class="r" style="--d:.1s">
-        <span class="ru">Как цели <span class="grad">изменились</span></span>
-        <span class="en">How goals <span class="grad">changed</span></span></h2>
+      <div class="kicker r">Вопрос 3</div>
+      <h2 class="r" style="--d:.1s">Как цели <span class="grad">изменились в ходе похода</span></h2>
       <div class="imgframe r" style="--d:.15s">
-        <img src="https://image.qwenlm.ai/public_source/f8c1b6f2-29e9-45cf-92f9-f81f39373618/7338e4fab-cc8d-447a-b8c0-ce40b24625dd8163.png" alt="Map of Svyatoslav campaigns">
+        <img src="https://image.qwenlm.ai/public_source/f8c1b6f2-29e9-45cf-92f9-f81f39373618/4270420af-3fec-4bb6-b643-9a577b78d8e79727.png" alt="И. Акимов. Святослав целует мать и детей по возвращении с Дуная в Киев, 1773" onerror="this.onerror=null;this.src='https://image.qwenlm.ai/public_source/f8c1b6f2-29e9-45cf-92f9-f81f39373618/0270420af-3fec-4bb6-b643-9a577b78d8e74574.png'">
       </div>
-      <div class="figcap r" style="--d:.2s">
-        <span class="ru">Карта походов Святослава: от Киева до Преслава и обратно</span>
-        <span class="en">Map of Svyatoslav's campaigns: from Kiev to Preslav and back</span></div>
+      <div class="figcap r" style="--d:.2s">И. Акимов. «Великий князь Святослав, целующий мать и детей своих по возвращении с Дуная в Киев», 1773</div>
       <div class="card r" style="--d:.25s">
         <ul class="notes">
-          <li data-ico="🔄"><span class="ru"><b>От наёмника к завоевателю:</b> разгромив болгар, Святослав не ушёл, а занял их столицу Преслав и провозгласил себя правителем.</span>
-            <span class="en"><b>From mercenary to conqueror:</b> after defeating Bulgarians, Svyatoslav stayed, took their capital Preslav and declared himself ruler.</span></li>
-          <li data-ico="👑"><span class="ru"><b>Мечта о новой столице:</b> «Хочу жить в Переяславце на Дунае — середина земли моей».</span>
-            <span class="en"><b>Dream of new capital:</b> "I want to live in Pereyaslavets on the Danube — the centre of my land."</span></li>
-          <li data-ico="⚔️"><span class="ru"><b>Война с Византией:</b> бывшие союзники стали врагами — началась русско-византийская война 970–971 гг.</span>
-            <span class="en"><b>War with Byzantium:</b> former allies became enemies — Russo-Byzantine war of 970–971 began.</span></li>
-          <li data-ico="🏳️"><span class="ru"><b>Вынужденный возврат:</b> после осады Доростола пришлось вернуться в Киев и погибнуть в засаде печенегов (972).</span>
-            <span class="en"><b>Forced return:</b> after siege of Dorostolon had to return to Kiev and died in Pecheneg ambush (972).</span></li>
+          <li data-ico="🔄"><b>Из наёмника — в завоевателя.</b> Разбив болгар, Святослав не ушёл, а занял их столицу и остался на Дунае.</li>
+          <li data-ico="👑"><b>Новая столица.</b> Мечтал перенести центр в Переяславец на Дунае — «середину земли своей».</li>
+          <li data-ico="⚔️"><b>Война с бывшим союзником.</b> Византия испугалась и стала врагом — началась русско-византийская война (970–971).</li>
+          <li data-ico="🏳️"><b>Возврат и гибель.</b> После осады Доростола пришлось уйти в Киев, где князь погиб в засаде печенегов (972).</li>
         </ul>
+        <div class="quote">«Хочу жить в Переяславце на Дунае — там середина земли моей»<span>— по летописи, о планах Святослава</span></div>
       </div>
-    </div>
-  </section>
-
-  <!-- 5. ФИНАЛ -->
-  <section class="slide">
-    <div class="inner">
-      <div class="kicker r"><span class="ru">Финал</span><span class="en">The end</span></div>
-      <h2 class="r" style="--d:.1s">
-        <span class="ru">Удачи на <span class="grad">уроке!</span></span>
-        <span class="en">Good luck in <span class="grad">class!</span></span></h2>
-      <p class="r" style="--d:.2s">
-        <span class="ru">Расскажи ответы своими словами ✦ Не забудь про кнопку RU/EN!</span>
-        <span class="en">Tell answers in your own words ✦ Don't forget the RU/EN button!</span></p>
-      <button class="card r" style="--d:.3s;width:100%;text-align:center;cursor:pointer;border:1px solid rgba(245,201,106,.3)" onclick="go(0)">
-        <span style="color:var(--gold);font-weight:600">↺ <span class="ru">В начало</span><span class="en">Restart</span></span>
-      </button>
     </div>
   </section>
 
@@ -218,19 +160,10 @@ ul.notes li::before{content:attr(data-ico);position:absolute;left:0;top:0}
 <button class="nav-btn" id="prev">‹</button>
 <button class="nav-btn" id="next">›</button>
 <div class="dots" id="dots"></div>
-<div id="counter">01 / 05</div>
+<div id="counter">01 / 04</div>
 
 <script>
-/* ===== язык ===== */
-const bRu=document.getElementById('bRu'),bEn=document.getElementById('bEn');
-function setLang(l){
-  document.body.classList.toggle('lang-ru',l==='ru');
-  document.body.classList.toggle('lang-en',l==='en');
-  bRu.classList.toggle('on',l==='ru');bEn.classList.toggle('on',l==='en');
-}
-bRu.onclick=()=>setLang('ru');bEn.onclick=()=>setLang('en');
-
-/* ===== звёзды ===== */
+/* звёзды */
 const cv=document.getElementById('stars'),cx=cv.getContext('2d');let W,H,st=[];
 function init(){W=cv.width=innerWidth;H=cv.height=innerHeight;
   st=Array.from({length:150},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.2+.2,p:Math.random()*6,s:.01+Math.random()*.03}));}
@@ -241,7 +174,7 @@ init();addEventListener('resize',init);
     cx.beginPath();cx.arc(a.x,a.y,a.r,0,7);cx.fillStyle=`rgba(200,220,255,${b})`;cx.fill()}
   requestAnimationFrame(loop)})();
 
-/* ===== метеоры ===== */
+/* метеоры */
 function meteor(){const m=document.createElement('div');m.className='meteor';
   m.style.top=Math.random()*50+'%';m.style.left=(50+Math.random()*50)+'%';
   m.style.setProperty('--t',(1+Math.random())+'s');document.body.appendChild(m);
@@ -249,7 +182,7 @@ function meteor(){const m=document.createElement('div');m.className='meteor';
   setTimeout(meteor,800+Math.random()*2000)}
 meteor();
 
-/* ===== слайдер ===== */
+/* слайдер */
 const slides=[...document.querySelectorAll('.slide')],dotsC=document.getElementById('dots');let i=0;
 slides.forEach((_,k)=>{const d=document.createElement('button');d.className='dot'+(k?'':' on');d.onclick=()=>go(k);dotsC.appendChild(d)});
 function go(n){
